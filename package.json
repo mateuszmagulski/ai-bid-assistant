@@ -23,6 +23,7 @@
     "@nx/node": "22.7.5",
     "@nx/playwright": "22.7.5",
     "@playwright/test": "^1.36.0",
+    "@prisma/client": "^7.8.0",
     "@swc-node/register": "~1.11.1",
     "@swc/cli": "~0.8.0",
     "@swc/core": "~1.15.5",
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19.0.0",
     "esbuild": "^0.27.0",
     "nx": "22.7.5",
+    "prisma": "^7.8.0",
     "tslib": "^2.3.0",
     "typescript": "~5.7.2"
   },

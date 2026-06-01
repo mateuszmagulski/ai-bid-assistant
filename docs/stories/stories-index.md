@@ -29,7 +29,7 @@ INFRA (prerequisite for everything)
 | INFRA-001  | Scaffold Nx monorepo with web and api apps                | 3            | —                  | Done        |
 | INFRA-002  | Bootstrap Fastify API service with health endpoint        | 2            | INFRA-001          | Done        |
 | INFRA-003  | Integrate Clerk JWT middleware into Fastify               | 2            | INFRA-002          | Done        |
-| INFRA-004  | Define Prisma schema and run initial migration            | 3            | INFRA-002          | —           |
+| INFRA-004  | Define Prisma schema and run initial migration            | 3            | INFRA-002          | In Progress |
 | INFRA-005  | Dockerise Fastify API with Chromium for Railway           | 3            | INFRA-002          | —           |
 | INFRA-006  | Configure Next.js frontend with Clerk session middleware  | 2            | INFRA-001          | —           |
 
