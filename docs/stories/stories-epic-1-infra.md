@@ -46,11 +46,11 @@
 **As a** developer, **I want to** have a running Fastify application in `apps/api` with a `/health` endpoint and structured JSON logging, **so that** Railway can verify the service is alive and all subsequent API routes have a consistent foundation to build on.
 
 #### Acceptance Criteria
-- [ ] `GET /health` returns HTTP 200 with body `{ "status": "ok" }`.
-- [ ] All requests are logged in JSON format with at minimum: timestamp, method, URL, status code, and response time.
-- [ ] The server starts on the port defined by the `PORT` environment variable, falling back to `3001`.
-- [ ] ajv is configured as Fastify's schema validator; an endpoint registered with a JSON schema that receives a malformed payload returns HTTP 400 with a descriptive validation error message.
-- [ ] The application exits with a non-zero code if a required environment variable is missing at startup.
+- [x] `GET /health` returns HTTP 200 with body `{ "status": "ok" }`.
+- [x] All requests are logged in JSON format with at minimum: timestamp, method, URL, status code, and response time.
+- [x] The server starts on the port defined by the `PORT` environment variable, falling back to `3001`.
+- [x] ajv is configured as Fastify's schema validator; an endpoint registered with a JSON schema that receives a malformed payload returns HTTP 400 with a descriptive validation error message.
+- [x] The application exits with a non-zero code if a required environment variable is missing at startup.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), use Fastify's built-in `pino` logger for structured JSON logging — do not add a separate logging library.

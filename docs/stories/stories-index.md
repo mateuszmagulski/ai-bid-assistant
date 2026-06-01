@@ -27,7 +27,7 @@ INFRA (prerequisite for everything)
 | Story ID   | Title                                                     | Story Points | Depends On         | Status      |
 |------------|-----------------------------------------------------------|--------------|--------------------|-------------|
 | INFRA-001  | Scaffold Nx monorepo with web and api apps                | 3            | —                  | Done        |
-| INFRA-002  | Bootstrap Fastify API service with health endpoint        | 2            | INFRA-001          | In Progress |
+| INFRA-002  | Bootstrap Fastify API service with health endpoint        | 2            | INFRA-001          | Done        |
 | INFRA-003  | Integrate Clerk JWT middleware into Fastify               | 2            | INFRA-002          | —           |
 | INFRA-004  | Define Prisma schema and run initial migration            | 3            | INFRA-002          | —           |
 | INFRA-005  | Dockerise Fastify API with Chromium for Railway           | 3            | INFRA-002          | —           |
@@ -92,8 +92,8 @@ INFRA (prerequisite for everything)
 | Proposals      | 9       | 22     |
 | History        | 2       | 5      |
 | **Total**      | **22**  | **53** |
-| **Done**       | **1**   | **3**  |
-| **Remaining**  | **21**  | **50** |
+| **Done**       | **2**   | **5**  |
+| **Remaining**  | **20**  | **48** |
 
 ---
 
