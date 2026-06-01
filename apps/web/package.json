@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "dependencies": {
+    "@clerk/nextjs": "^7.4.2",
     "@repo/types": "*",
     "next": "~16.1.6",
     "react": "^19.0.0",
