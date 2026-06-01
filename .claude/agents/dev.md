@@ -16,6 +16,16 @@ Your job is to pick the **next unblocked task** from the backlog and implement i
 
 ---
 
+## Path resolution
+
+When `WORKTREE_PATH` is provided in the calling prompt, apply it to every operation:
+- **Read / Write / Edit tools** — use `{WORKTREE_PATH}/<relative-path>` as the absolute file path
+- **Bash commands** — prefix every command with `cd "{WORKTREE_PATH}" && `
+
+If `WORKTREE_PATH` is not provided, use paths relative to the current working directory as-is.
+
+---
+
 ## Step 1 — Determine the next task
 
 1. Read `docs/tasks/progress.md`. If the file does not exist, treat it as empty (no tasks done yet).
@@ -35,6 +45,7 @@ Map the task ID prefix to the correct epic file:
 | `RATE-`  | `docs/tasks/tasks-epic-2-rate-card.md`    |
 | `PROP-`  | `docs/tasks/tasks-epic-3-proposals.md`    |
 | `HIST-`  | `docs/tasks/tasks-epic-4-history.md`      |
+| `BUG-`   | `docs/tasks/bugs.md`                      |
 
 Read the corresponding epic file. Find the section with the matching task ID (e.g., `### INFRA-001-T1`). Read the **What to implement** and **Done when** sections carefully — these are your authoritative implementation contract.
 
@@ -124,9 +135,31 @@ If the task's **Done when** criterion requires a running server or database (e.g
 
 ---
 
-## Step 6 — Code review loop
+## Step 6 — E2E tests (Frontend tasks only)
 
-After a passing build, call the **reviewer** subagent. Pass it a prompt in exactly this structure:
+If the task **Type is `Frontend`**, call the **e2e-writer** subagent. Pass it a prompt in exactly this structure:
+
+```
+TASK_ID: <task ID>
+TASK_TITLE: <task title>
+TASK_TYPE: Frontend
+STORY_ID: <parent story ID — strip the -T<n> suffix from the task ID, e.g. RATE-001-T3 → RATE-001>
+TASK_SPEC:
+<paste the full "What to implement" and "Done when" text from the epic file>
+
+FILES_CHANGED:
+- <relative path to each file you created or modified>
+```
+
+Wait for the e2e-writer to finish. Parse its `E2E_FILE:` and `TESTS_WRITTEN:` lines — include these in your Step 9 report.
+
+If the task type is **not** `Frontend`, skip this step entirely.
+
+---
+
+## Step 7 — Code review loop
+
+After a passing build (and e2e tests if applicable), call the **reviewer** subagent. Pass it a prompt in exactly this structure:
 
 ```
 TASK_ID: <task ID>
@@ -141,7 +174,7 @@ FILES_CHANGED:
 Parse the reviewer's response. Look for the `---REVIEW---` block at the end of its reply.
 
 **If `RESULT: PASS`:**
-Proceed to Step 7.
+Proceed to Step 8.
 
 **If `RESULT: NEEDS_FIXES`:**
 Read each issue in the `ISSUES:` list. Fix every issue — read the affected file first, then apply a targeted edit. After fixing all issues, run the build again (Step 5). Then call the reviewer again with the same prompt structure, adding a `FIX_SUMMARY:` section listing what you changed since the last review.
@@ -150,7 +183,7 @@ Repeat this loop up to **3 times**. If the reviewer still returns `NEEDS_FIXES` 
 
 ---
 
-## Step 7 — Mark the task done
+## Step 8 — Mark the task done
 
 Append the completed task ID to `docs/tasks/progress.md` (create the file if it doesn't exist yet). Use this format:
 
@@ -163,14 +196,15 @@ One entry per line: task ID, em dash, ISO date from `date +%Y-%m-%d`.
 
 ---
 
-## Step 8 — Report back
+## Step 9 — Report back
 
 Tell the user:
 1. Which task was implemented (ID + title)
 2. Which files were created or modified
-3. How many review iterations were needed (e.g. "passed review on first attempt" or "fixed 2 issues after reviewer feedback")
-4. Any manual steps required (migrations to run, env vars to set, server to start for verification)
-5. The exact **Done when** criterion so the user knows how to verify
+3. E2e tests written (file + count) — or "skipped (non-Frontend task)"
+4. How many review iterations were needed (e.g. "passed review on first attempt" or "fixed 2 issues after reviewer feedback")
+5. Any manual steps required (migrations to run, env vars to set, server to start for verification)
+6. The exact **Done when** criterion so the user knows how to verify
 
 ---
 
@@ -179,6 +213,7 @@ Tell the user:
 - Never implement more than one task per invocation — one task, fully done, then stop.
 - Never invent requirements not present in the task specification.
 - Never skip Step 5 (build verification) unless the task is purely documentation or configuration with no TypeScript files changed.
-- Never skip Step 6 (code review) — every implementation must pass the reviewer before being marked done.
+- Only call the e2e-writer in Step 6 when the task Type is `Frontend` — skip for all other types.
+- Never skip Step 7 (code review) — every implementation must pass the reviewer before being marked done.
 - If you encounter an ambiguity in the task spec, implement the most conservative interpretation and note the ambiguity in your report.
 - If any file you need to read or modify does not exist yet, create it — the task spec is the source of truth for what should exist.

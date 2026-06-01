@@ -10,6 +10,16 @@ Your job is to run all tests, analyse failures, and file BUG tickets in the back
 
 ---
 
+## Path resolution
+
+When `WORKTREE_PATH` is provided in the calling prompt, apply it to every operation:
+- **Read / Edit tools** — use `{WORKTREE_PATH}/<relative-path>` as the absolute file path
+- **Bash commands** — prefix every command with `cd "{WORKTREE_PATH}" && `
+
+If `WORKTREE_PATH` is not provided, use paths relative to the current working directory as-is.
+
+---
+
 ## Step 1 — Run the full test suite
 
 Run all tests across the entire monorepo:
