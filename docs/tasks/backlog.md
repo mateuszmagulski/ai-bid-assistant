@@ -46,9 +46,9 @@ No task requires anything that appears later in the list.
 
 ## Phase 4 — Rate Card (full feature)
 
-| # | ID | Description | Type |
-|---|-----|-------------|------|
-| 14 | RATE-001-T1 | Define `ServiceItemDTO`, `CreateServiceItemDTO`, `UpdateServiceItemDTO` in `@repo/types` | Shared Types |
+| # | ID | Description | Type | Status |
+|---|-----|-------------|------|--------|
+| 14 | RATE-001-T1 | Define `ServiceItemDTO`, `CreateServiceItemDTO`, `UpdateServiceItemDTO` in `@repo/types` | Shared Types | Done |
 | 15 | RATE-001-T3 | `getOrCreateUser(clerkId)` helper — upsert User via Prisma | Backend |
 | 16 | RATE-001-T2 | `GET /rate-card` — list service items for the authenticated user | Backend |
 | 17 | RATE-002-T1 | `POST /rate-card` — create a new service item | Backend |
