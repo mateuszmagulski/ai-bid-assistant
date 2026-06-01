@@ -44,30 +44,7 @@
 
 ---
 
-## 5. Design Decisions
-
-> *Key technical and product choices with rationale.*
-
-### 5.1 {DECISION_TITLE}
-
-- **Decision:** {DECISION}
-- **Rationale:** {RATIONALE}
-- **Rejected alternatives:** {ALTERNATIVES}
-
----
-
-## 6. Tech Stack
-
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| Frontend | {FRONTEND} | {FRONTEND_REASON} |
-| Backend | {BACKEND} | {BACKEND_REASON} |
-| Database | {DATABASE} | {DATABASE_REASON} |
-| Deployment | {DEPLOY} | {DEPLOY_REASON} |
-
----
-
-## 7. Constraints & Non-functional Requirements
+## 5. Constraints & Non-functional Requirements
 
 - **Security:** {SECURITY}
 - **Scalability:** {SCALABILITY}
@@ -76,7 +53,7 @@
 
 ---
 
-## 8. Open Questions / Blockers
+## 6. Open Questions / Blockers
 
 | # | Question | Owner | Due |
 |---|----------|-------|-----|
@@ -85,7 +62,7 @@
 
 ---
 
-## 9. Next Steps
+## 7. Next Steps
 
 1. {NEXT_STEP_1}
 2. {NEXT_STEP_2}
