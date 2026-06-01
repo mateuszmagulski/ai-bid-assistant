@@ -1,5 +1,6 @@
 import Fastify from 'fastify';
 import healthPlugin from './plugins/health.js';
+import clerkAuthPlugin from './plugins/clerk-auth.js';
 
 // --- Environment validation --------------------------------------------------
 const REQUIRED_ENV_VARS = ['DATABASE_URL', 'CLERK_SECRET_KEY'] as const;
@@ -30,6 +31,8 @@ if (missingVars.length > 0) {
 const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 
 // --- Plugins ----------------------------------------------------------------
+// clerk-auth must be registered before any protected route plugins
+fastify.register(clerkAuthPlugin);
 fastify.register(healthPlugin);
 
 // --- Start ------------------------------------------------------------------
