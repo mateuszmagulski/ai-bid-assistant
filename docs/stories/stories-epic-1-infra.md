@@ -72,11 +72,11 @@
 **As a** developer, **I want to** have a Fastify plugin that validates Clerk JWTs on every protected route and rejects unauthenticated requests with HTTP 401, **so that** all product API endpoints are secured from the first commit and no custom validation logic needs to be written per route.
 
 #### Acceptance Criteria
-- [ ] A request to any protected route without an `Authorization: Bearer <token>` header returns HTTP 401.
-- [ ] A request with an invalid or expired Clerk JWT returns HTTP 401.
-- [ ] A request with a valid Clerk JWT reaches the route handler and has the Clerk `userId` available in the request context.
-- [ ] The `/health` endpoint is explicitly excluded from JWT validation and remains publicly accessible.
-- [ ] Unauthenticated request to the API endpoint returns 401.
+- [x] A request to any protected route without an `Authorization: Bearer <token>` header returns HTTP 401.
+- [x] A request with an invalid or expired Clerk JWT returns HTTP 401.
+- [x] A request with a valid Clerk JWT reaches the route handler and has the Clerk `userId` available in the request context.
+- [x] The `/health` endpoint is explicitly excluded from JWT validation and remains publicly accessible.
+- [x] Unauthenticated request to the API endpoint returns 401.
 
 #### Technical Notes
 - Per ADR-003 (Clerk), use `@clerk/backend` `verifyToken()` inside a Fastify `onRequest` hook — no custom JWT parsing or validation logic.
