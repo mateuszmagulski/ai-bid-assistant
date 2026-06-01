@@ -1,23 +1,35 @@
 import Fastify from 'fastify';
-import { app } from './app/app.js';
+import healthPlugin from './plugins/health.js';
 
-const host = process.env.HOST ?? 'localhost';
-const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+// --- Environment validation --------------------------------------------------
+const REQUIRED_ENV_VARS = ['DATABASE_URL', 'CLERK_SECRET_KEY'] as const;
 
-// Instantiate Fastify with some config
-const server = Fastify({
-  logger: true,
+const fastify = Fastify({
+  logger: {
+    level: 'info',
+  },
 });
 
-// Register your application as a normal plugin.
-server.register(app);
+const missingVars = REQUIRED_ENV_VARS.filter((v) => !process.env[v]);
 
-// Start listening.
-server.listen({ port, host }, (err) => {
+if (missingVars.length > 0) {
+  fastify.log.fatal(
+    { missingVars },
+    `Missing required environment variables: ${missingVars.join(', ')}. Exiting.`,
+  );
+  process.exit(1);
+}
+
+// --- Port -------------------------------------------------------------------
+const port = process.env.PORT ? Number(process.env.PORT) : 3001;
+
+// --- Plugins ----------------------------------------------------------------
+fastify.register(healthPlugin);
+
+// --- Start ------------------------------------------------------------------
+fastify.listen({ port, host: '0.0.0.0' }, (err) => {
   if (err) {
-    server.log.error(err);
+    fastify.log.error(err);
     process.exit(1);
-  } else {
-    console.log(`[ ready ] http://${host}:${port}`);
   }
 });
