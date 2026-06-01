@@ -1,24 +1,81 @@
 import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
+import type { ServiceItemDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
+import { db } from '../db.js';
+
+// ---------------------------------------------------------------------------
+// JSON Schema — ServiceItemDTO (used for response serialisation)
+// additionalProperties: false ensures internal fields (userId, currency, etc.)
+// are never leaked to the client.
+// ---------------------------------------------------------------------------
+const serviceItemSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['id', 'name', 'description', 'basePrice', 'active', 'createdAt'],
+  properties: {
+    id: { type: 'string' },
+    name: { type: 'string' },
+    description: { type: ['string', 'null'] },
+    basePrice: { type: 'string' },
+    active: { type: 'boolean' },
+    createdAt: { type: 'string' },
+  },
+} as const;
+
+const serviceItemArraySchema = {
+  type: 'array',
+  items: serviceItemSchema,
+} as const;
+
+// ---------------------------------------------------------------------------
+// Helper: serialise a Prisma ServiceItem row to ServiceItemDTO
+// ---------------------------------------------------------------------------
+function toDTO(item: {
+  id: string;
+  name: string;
+  description: string | null;
+  basePrice: { toString(): string };
+  active: boolean;
+  createdAt: Date;
+}): ServiceItemDTO {
+  return {
+    id: item.id,
+    name: item.name,
+    description: item.description,
+    basePrice: item.basePrice.toString(),
+    active: item.active,
+    createdAt: item.createdAt.toISOString(),
+  };
+}
 
 /**
  * Rate card routes plugin.
  *
- * Registers CRUD endpoints for ServiceItem (rate card) under /rate-card.
- * RATE-001-T3: getOrCreateUser helper imported and wired; full route
- *   handlers will be added in subsequent tasks (RATE-001-T2, RATE-002-T1,
- *   RATE-003-T1, RATE-004-T1).
+ * RATE-001-T2: GET /rate-card — list service items for the authenticated user.
  */
 export default fp(async function rateCardPlugin(fastify: FastifyInstance) {
-  // placeholder — getOrCreateUser is imported and used in every handler
-  // to resolve the Clerk ID to an internal User record.
-  fastify.log.debug(
-    { helper: 'getOrCreateUser' },
-    'rate-card plugin loaded — getOrCreateUser available',
-  );
+  // -------------------------------------------------------------------------
+  // GET /rate-card — list all service items for the authenticated user
+  // -------------------------------------------------------------------------
+  fastify.get(
+    '/rate-card',
+    {
+      schema: {
+        response: {
+          200: serviceItemArraySchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const user = await getOrCreateUser(request.clerkUserId);
 
-  // Silence "unused import" by referencing the helper in a no-op handler
-  // that will be replaced by the full implementation in RATE-001-T2.
-  void getOrCreateUser;
+      const items = await db.serviceItem.findMany({
+        where: { userId: user.id },
+        orderBy: { createdAt: 'desc' },
+      });
+
+      return reply.status(200).send(items.map(toDTO));
+    },
+  );
 });
