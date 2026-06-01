@@ -18,12 +18,12 @@
 **As a** developer, **I want to** have a working Nx monorepo containing `apps/web` (Next.js 14) and `apps/api` (Fastify, Node.js) with a shared `libs/types` package, **so that** both applications can be developed, built, and tested independently from a single repository without manual workspace wiring.
 
 #### Acceptance Criteria
-- [ ] Running `npx nx build web` from the repo root produces a successful Next.js build with no errors.
-- [ ] Running `npx nx build api` from the repo root produces a successful Node.js/Fastify build with no errors.
-- [ ] `libs/types` is importable in both `apps/web` and `apps/api` as `@repo/types` without a publish step.
-- [ ] Running `npx nx affected --target=build` after changing only `apps/web` does not trigger a rebuild of `apps/api`.
-- [ ] `nx.json` and all project configuration files are committed to the repository.
-- [ ] `.env.example` files are present in both `apps/web` and `apps/api` documenting all required environment variables.
+- [x] Running `npx nx build web` from the repo root produces a successful Next.js build with no errors.
+- [x] Running `npx nx build api` from the repo root produces a successful Node.js/Fastify build with no errors.
+- [x] `libs/types` is importable in both `apps/web` and `apps/api` as `@repo/types` without a publish step.
+- [x] Running `npx nx affected --target=build` after changing only `apps/web` does not trigger a rebuild of `apps/api`.
+- [x] `nx.json` and all project configuration files are committed to the repository.
+- [x] `.env.example` files are present in both `apps/web` and `apps/api` documenting all required environment variables.
 
 #### Technical Notes
 - Per ADR-001 (Nx), use `@nx/next` plugin for `apps/web` and `@nx/node` plugin for `apps/api`. Do not use Turborepo or plain npm workspaces.
