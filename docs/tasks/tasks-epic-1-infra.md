@@ -63,6 +63,23 @@ None
 
 ---
 
+### INFRA-001-T4 — Write root `README.md`
+
+**Story:** INFRA-001 — Scaffold Nx monorepo with web and api apps
+**Type:** Docs
+**Status:** Ready
+
+#### What to implement
+Create a root `README.md` covering: project description (one paragraph), tech stack (Nx, Next.js, Fastify, Prisma, Clerk, Railway), repository structure (apps/web, apps/api, libs/types), prerequisites (Node version, pnpm), local dev setup steps (clone → copy `.env.example` → `pnpm install` → `pnpm nx serve api` / `pnpm nx dev web`), and a link to `.env.example` files for environment variable reference.
+
+#### Done when
+`README.md` exists at the repository root, covers all sections above, and renders correctly on GitHub.
+
+#### Blocked by
+INFRA-001-T3 (`.env.example` files must exist before they can be referenced)
+
+---
+
 ## Story: INFRA-002 — Bootstrap Fastify API service with health endpoint
 
 ### INFRA-002-T1 — Implement Fastify server entrypoint with pino logging
