@@ -8,6 +8,12 @@ const fastify = Fastify({
   logger: {
     level: 'info',
   },
+  ajv: {
+    customOptions: {
+      strict: true,
+      allErrors: true,
+    },
+  },
 });
 
 const missingVars = REQUIRED_ENV_VARS.filter((v) => !process.env[v]);
