@@ -31,7 +31,7 @@ INFRA (prerequisite for everything)
 | INFRA-003  | Integrate Clerk JWT middleware into Fastify               | 2            | INFRA-002          | Done        |
 | INFRA-004  | Define Prisma schema and run initial migration            | 3            | INFRA-002          | Done        |
 | INFRA-005  | Dockerise Fastify API with Chromium for Railway           | 3            | INFRA-002          | —           |
-| INFRA-006  | Configure Next.js frontend with Clerk session middleware  | 2            | INFRA-001          | In Progress |
+| INFRA-006  | Configure Next.js frontend with Clerk session middleware  | 2            | INFRA-001          | Done        |
 
 **Epic subtotal: 15 points / 6 stories**
 
@@ -92,8 +92,8 @@ INFRA (prerequisite for everything)
 | Proposals      | 9       | 22     |
 | History        | 2       | 5      |
 | **Total**      | **22**  | **53** |
-| **Done**       | **4**   | **10** |
-| **Remaining**  | **18**  | **43** |
+| **Done**       | **5**   | **12** |
+| **Remaining**  | **17**  | **41** |
 
 ---
 

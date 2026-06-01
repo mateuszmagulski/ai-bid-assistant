@@ -153,11 +153,11 @@
 **As a** developer, **I want to** have `apps/web` configured with `clerkMiddleware` protecting all non-public App Router routes and redirecting unauthenticated users to the Clerk sign-in page, **so that** every product page is protected from the first feature story onward without per-page auth boilerplate.
 
 #### Acceptance Criteria
-- [ ] Navigating to any protected route (e.g., `/dashboard`) while unauthenticated redirects the browser to the Clerk-hosted sign-in page.
-- [ ] After a successful Clerk sign-in, the user is redirected back to the originally requested URL.
-- [ ] The `/` (landing/sign-in) route is publicly accessible without a Clerk session.
-- [ ] `auth()` from `@clerk/nextjs/server` is callable inside a server component on a protected page without TypeScript errors.
-- [ ] Clerk environment variables (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`) are documented in `apps/web/.env.example`.
+- [x] Navigating to any protected route (e.g., `/dashboard`) while unauthenticated redirects the browser to the Clerk-hosted sign-in page.
+- [x] After a successful Clerk sign-in, the user is redirected back to the originally requested URL.
+- [x] The `/` (landing/sign-in) route is publicly accessible without a Clerk session.
+- [x] `auth()` from `@clerk/nextjs/server` is callable inside a server component on a protected page without TypeScript errors.
+- [x] Clerk environment variables (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`) are documented in `apps/web/.env.example`.
 
 #### Technical Notes
 - Per ADR-003 (Clerk), use `clerkMiddleware` in `apps/web/middleware.ts` for App Router route protection. Do not implement custom session validation.

@@ -40,7 +40,7 @@ No task requires anything that appears later in the list.
 |---|-----|-------------|------|
 | 11 | INFRA-006-T1 | Install `@clerk/nextjs`, configure `clerkMiddleware` in `middleware.ts` | Frontend | Done |
 | 12 | INFRA-006-T2 | Create `(protected)` route group, verify `auth()` in a server component | Frontend | Done |
-| 13 | INFRA-006-T3 | `apiFetch` utility that forwards Clerk JWT to the Fastify API | Frontend |
+| 13 | INFRA-006-T3 | `apiFetch` utility that forwards Clerk JWT to the Fastify API | Frontend | Done |
 
 ---
 
