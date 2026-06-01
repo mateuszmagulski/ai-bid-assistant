@@ -18,13 +18,13 @@
 **As a** user, **I want to** see a list of all services in my rate card showing name, description, base price, currency, and active status, **so that** I have a clear overview of all available services before creating or editing a proposal.
 
 #### Acceptance Criteria
-- [ ] `GET /rate-card` returns HTTP 200 with a JSON array of all `ServiceItem` records belonging to the authenticated user.
-- [ ] Each item in the response includes: `id`, `name`, `description`, `basePrice`, `currency`, `active`, `createdAt`.
-- [ ] Unauthenticated request to `GET /rate-card` returns 401.
-- [ ] If the user has no service items, the endpoint returns HTTP 200 with an empty array (not 404).
-- [ ] The UI renders the list in a table or card layout showing all fields listed above.
-- [ ] Inactive services are visually distinguished from active services in the UI (e.g., greyed out or labelled).
-- [ ] Data is still present after a full page reload.
+- [x] `GET /rate-card` returns HTTP 200 with a JSON array of all `ServiceItem` records belonging to the authenticated user.
+- [x] Each item in the response includes: `id`, `name`, `description`, `basePrice`, `currency`, `active`, `createdAt`.
+- [x] Unauthenticated request to `GET /rate-card` returns 401.
+- [x] If the user has no service items, the endpoint returns HTTP 200 with an empty array (not 404).
+- [x] The UI renders the list in a table or card layout showing all fields listed above.
+- [x] Inactive services are visually distinguished from active services in the UI (e.g., greyed out or labelled).
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), the route handler must validate the response shape with a Fastify JSON schema to prevent leaking unexpected fields.
