@@ -98,6 +98,7 @@
     }
   },
   "dependencies": {
+    "@repo/types": "*",
     "fastify": "~5.2.1",
     "fastify-plugin": "~5.0.1",
     "@fastify/autoload": "~6.0.3",

@@ -16,6 +16,11 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
-    "customConditions": ["ai-bid-assistant"]
+    "customConditions": ["ai-bid-assistant"],
+    "baseUrl": ".",
+    "paths": {
+      "@repo/types": ["libs/types/src/index.ts"]
+    }
   }
 }
+
