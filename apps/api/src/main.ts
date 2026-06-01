@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import healthPlugin from './plugins/health.js';
 import clerkAuthPlugin from './plugins/clerk-auth.js';
+import { db } from './db.js';
 
 // --- Environment validation --------------------------------------------------
 const REQUIRED_ENV_VARS = ['DATABASE_URL', 'CLERK_SECRET_KEY'] as const;
@@ -34,6 +35,13 @@ const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 // clerk-auth must be registered before any protected route plugins
 fastify.register(clerkAuthPlugin);
 fastify.register(healthPlugin);
+
+// --- Graceful shutdown ------------------------------------------------------
+// Disconnect the Prisma connection pool when the server closes so that the
+// process can exit cleanly on SIGTERM (e.g. Railway graceful shutdown).
+fastify.addHook('onClose', async () => {
+  await db.$disconnect();
+});
 
 // --- Start ------------------------------------------------------------------
 fastify.listen({ port, host: '0.0.0.0' }, (err) => {

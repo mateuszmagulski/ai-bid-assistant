@@ -98,13 +98,13 @@
 **As a** developer, **I want to** have a Prisma schema defining all MVP entities (`User`, `ServiceItem`, `Proposal`, `ProposalLine`) with the correct relationships and constraints, and an applied initial migration on the Railway PostgreSQL instance, **so that** all product stories can persist and query data immediately.
 
 #### Acceptance Criteria
-- [ ] `npx prisma migrate dev` runs without errors on a local PostgreSQL instance and produces an `initial` migration.
-- [ ] The `User` table has a `clerkId` column with a unique constraint.
-- [ ] The `ServiceItem` table has `id`, `name`, `description`, `basePrice` (Decimal), `currency` (default "PLN"), `active` (default true), `createdAt`, `updatedAt` columns.
-- [ ] The `Proposal` table has a `status` column constrained to the enum values `DRAFT`, `SENT`, `ACCEPTED`, `REJECTED`.
-- [ ] The `ProposalLine` table has `basePrice` (Decimal, required), `overridePrice` (Decimal, nullable), `quantity` (Int, default 1), `name` (String, copied at creation), and a nullable `serviceItemId`.
-- [ ] `npx prisma generate` produces a typed Prisma client with no TypeScript errors.
-- [ ] The `DATABASE_URL` environment variable is the sole connection configuration; it is documented in `apps/api/.env.example`.
+- [x] `npx prisma migrate dev` runs without errors on a local PostgreSQL instance and produces an `initial` migration.
+- [x] The `User` table has a `clerkId` column with a unique constraint.
+- [x] The `ServiceItem` table has `id`, `name`, `description`, `basePrice` (Decimal), `currency` (default "PLN"), `active` (default true), `createdAt`, `updatedAt` columns.
+- [x] The `Proposal` table has a `status` column constrained to the enum values `DRAFT`, `SENT`, `ACCEPTED`, `REJECTED`.
+- [x] The `ProposalLine` table has `basePrice` (Decimal, required), `overridePrice` (Decimal, nullable), `quantity` (Int, default 1), `name` (String, copied at creation), and a nullable `serviceItemId`.
+- [x] `npx prisma generate` produces a typed Prisma client with no TypeScript errors.
+- [x] The `DATABASE_URL` environment variable is the sole connection configuration; it is documented in `apps/api/.env.example`.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), `ProposalLine.basePrice` and `ProposalLine.name` are plain columns — not foreign-key lookups into `ServiceItem`. The `serviceItemId` is nullable (soft FK) to handle future service deletion without breaking proposal history.
