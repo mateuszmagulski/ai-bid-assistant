@@ -29,7 +29,7 @@ No task requires anything that appears later in the list.
 | 6 | INFRA-003-T1 | Clerk JWT verification Fastify plugin (`onRequest` hook) | Backend | Done |
 | 7 | INFRA-003-T2 | Exclude `/health` from JWT check + TypeScript `clerkUserId` augmentation | Backend | Done |
 | 8 | INFRA-004-T1 | Define Prisma schema (User, ServiceItem, Proposal, ProposalLine) | DB | Done |
-| 9 | INFRA-004-T2 | Run initial Prisma migration and generate client | DB |
+| 9 | INFRA-004-T2 | Run initial Prisma migration and generate client | DB | Done |
 | 10 | INFRA-004-T3 | Prisma client singleton in `apps/api/src/db.ts` | Backend |
 
 ---
