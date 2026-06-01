@@ -42,7 +42,7 @@ INFRA (prerequisite for everything)
 
 | Story ID  | Title                                          | Story Points | Depends On                             | Status |
 |-----------|------------------------------------------------|--------------|----------------------------------------|--------|
-| RATE-001  | List all rate card service items               | 2            | INFRA-003, INFRA-004, INFRA-006        | —      |
+| RATE-001  | List all rate card service items               | 2            | INFRA-003, INFRA-004, INFRA-006        | In Progress |
 | RATE-002  | Create a new rate card service item            | 2            | RATE-001                               | —      |
 | RATE-003  | Edit an existing rate card service item        | 2            | RATE-001                               | —      |
 | RATE-004  | Deactivate (soft-delete) a rate card item      | 2            | RATE-001                               | —      |
