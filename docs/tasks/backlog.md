@@ -11,11 +11,11 @@ No task requires anything that appears later in the list.
 
 ## Phase 1 — Project Scaffold
 
-| # | ID | Description | Type |
-|---|-----|-------------|------|
-| 1 | INFRA-001-T1 | Initialise Nx workspace with `web` and `api` apps | Infra |
-| 2 | INFRA-001-T2 | Create shared `libs/types` package importable as `@repo/types` | Shared Types |
-| 3 | INFRA-001-T3 | Add `.env.example` files for `apps/api` and `apps/web` | Infra |
+| # | ID | Description | Type | Status |
+|---|-----|-------------|------|--------|
+| 1 | INFRA-001-T1 | Initialise Nx workspace with `web` and `api` apps | Infra | Done |
+| 2 | INFRA-001-T2 | Create shared `libs/types` package importable as `@repo/types` | Shared Types | Done |
+| 3 | INFRA-001-T3 | Add `.env.example` files for `apps/api` and `apps/web` | Infra | Done |
 
 ---
 
