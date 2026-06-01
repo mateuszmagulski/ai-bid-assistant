@@ -1,7 +1,7 @@
 # Backlog — AI Bid Assistant
 
 **Total tasks:** 61
-**Updated:** 2026-06-01
+**Updated:** 2026-06-02
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
 Docker and Railway come last, when there is something real to containerise.
@@ -49,7 +49,7 @@ No task requires anything that appears later in the list.
 | # | ID | Description | Type | Status |
 |---|-----|-------------|------|--------|
 | 14 | RATE-001-T1 | Define `ServiceItemDTO`, `CreateServiceItemDTO`, `UpdateServiceItemDTO` in `@repo/types` | Shared Types | Done |
-| 15 | RATE-001-T3 | `getOrCreateUser(clerkId)` helper — upsert User via Prisma | Backend |
+| 15 | RATE-001-T3 | `getOrCreateUser(clerkId)` helper — upsert User via Prisma | Backend | Done |
 | 16 | RATE-001-T2 | `GET /rate-card` — list service items for the authenticated user | Backend |
 | 17 | RATE-002-T1 | `POST /rate-card` — create a new service item | Backend |
 | 18 | RATE-003-T1 | `PATCH /rate-card/:id` — edit a service item with ownership check | Backend |
