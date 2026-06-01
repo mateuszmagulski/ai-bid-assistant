@@ -16,7 +16,7 @@ No task requires anything that appears later in the list.
 | 1 | INFRA-001-T1 | Initialise Nx workspace with `web` and `api` apps | Infra | Done |
 | 2 | INFRA-001-T2 | Create shared `libs/types` package importable as `@repo/types` | Shared Types | Done |
 | 3 | INFRA-001-T3 | Add `.env.example` files for `apps/api` and `apps/web` | Infra | Done |
-| 4 | INFRA-001-T4 | Write root `README.md` | Docs | Ready |
+| 4 | INFRA-001-T4 | Write root `README.md` | Docs | Done |
 
 ---
 
