@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import healthPlugin from './plugins/health.js';
 import clerkAuthPlugin from './plugins/clerk-auth.js';
+import rateCardPlugin from './routes/rate-card.js';
 import { db } from './db.js';
 
 // --- Environment validation --------------------------------------------------
@@ -35,6 +36,7 @@ const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 // clerk-auth must be registered before any protected route plugins
 fastify.register(clerkAuthPlugin);
 fastify.register(healthPlugin);
+fastify.register(rateCardPlugin);
 
 // --- Graceful shutdown ------------------------------------------------------
 // Disconnect the Prisma connection pool when the server closes so that the
