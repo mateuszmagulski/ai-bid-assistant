@@ -27,7 +27,7 @@ No task requires anything that appears later in the list.
 | 4 | INFRA-002-T1 | Fastify server entrypoint with pino logging and `GET /health` | Backend | Done |
 | 5 | INFRA-002-T2 | Configure ajv strict schema validation on Fastify | Backend | Done |
 | 6 | INFRA-003-T1 | Clerk JWT verification Fastify plugin (`onRequest` hook) | Backend | Done |
-| 7 | INFRA-003-T2 | Exclude `/health` from JWT check + TypeScript `clerkUserId` augmentation | Backend |
+| 7 | INFRA-003-T2 | Exclude `/health` from JWT check + TypeScript `clerkUserId` augmentation | Backend | Done |
 | 8 | INFRA-004-T1 | Define Prisma schema (User, ServiceItem, Proposal, ProposalLine) | DB |
 | 9 | INFRA-004-T2 | Run initial Prisma migration and generate client | DB |
 | 10 | INFRA-004-T3 | Prisma client singleton in `apps/api/src/db.ts` | Backend |
