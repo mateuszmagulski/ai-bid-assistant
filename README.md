@@ -36,7 +36,7 @@ ai-bid-assistant/
 ## Prerequisites
 
 - **Node.js** 20 or later (`node --version`)
-- **pnpm** 9 or later (`npm install -g pnpm`)
+- **npm** 10 or later (comes with Node.js)
 - A running **PostgreSQL** instance (local or Railway) for the API
 - A **Clerk** account for authentication keys
 
@@ -63,13 +63,13 @@ Fill in the actual values in both `.env` files. See [apps/api/.env.example](apps
 ### 3. Install dependencies
 
 ```bash
-pnpm install
+npm install
 ```
 
 ### 4. Start the API server
 
 ```bash
-pnpm nx serve api
+npx nx serve api
 ```
 
 The Fastify API starts on `http://localhost:3001`. Verify it is running:
@@ -82,10 +82,10 @@ curl http://localhost:3001/health
 ### 5. Start the Next.js frontend
 
 ```bash
-pnpm nx dev web
+npx nx dev web
 ```
 
-The frontend starts on `http://localhost:4200`.
+The frontend starts on `http://localhost:3000`.
 
 ---
 

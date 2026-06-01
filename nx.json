@@ -70,5 +70,6 @@
         "linter": "none"
       }
     }
-  }
+  },
+  "analytics": false
 }
