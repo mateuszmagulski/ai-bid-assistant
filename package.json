@@ -1,0 +1,42 @@
+{
+  "name": "ai-bid-assistant",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {},
+  "private": true,
+  "dependencies": {
+    "@fastify/autoload": "~6.0.3",
+    "@fastify/sensible": "~6.0.2",
+    "fastify": "~5.2.1",
+    "fastify-plugin": "~5.0.1",
+    "next": "~16.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@nx/devkit": "22.7.5",
+    "@nx/esbuild": "22.7.5",
+    "@nx/eslint": "22.7.5",
+    "@nx/jest": "22.7.5",
+    "@nx/js": "22.7.5",
+    "@nx/next": "22.7.5",
+    "@nx/node": "22.7.5",
+    "@nx/playwright": "22.7.5",
+    "@playwright/test": "^1.36.0",
+    "@swc-node/register": "~1.11.1",
+    "@swc/cli": "~0.8.0",
+    "@swc/core": "~1.15.5",
+    "@swc/helpers": "~0.5.18",
+    "@types/node": "20.19.9",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.27.0",
+    "nx": "22.7.5",
+    "tslib": "^2.3.0",
+    "typescript": "~5.7.2"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ]
+}

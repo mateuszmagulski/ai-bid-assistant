@@ -1,0 +1,25 @@
+
+.nx/installation
+.nx/cache
+.nx/workspace-data
+.nx/self-healing
+.nx/polygraph
+.claude/worktrees
+.claude/settings.local.json
+node_modules
+
+# Next.js
+.next
+out
+
+test-output
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment files — never commit secrets
+.env
+.env.local
+.env.*.local
+
