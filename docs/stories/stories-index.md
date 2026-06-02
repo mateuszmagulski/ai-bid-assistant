@@ -46,7 +46,7 @@ INFRA (prerequisite for everything)
 | RATE-002  | Create a new rate card service item            | 2            | RATE-001                               | Done   |
 | RATE-003  | Edit an existing rate card service item        | 2            | RATE-001                               | Done   |
 | RATE-004  | Deactivate (soft-delete) a rate card item      | 2            | RATE-001                               | —      |
-| RATE-005  | Rate card management UI page                   | 3            | RATE-001, RATE-002, RATE-003, RATE-004 | —      |
+| RATE-005  | Rate card management UI page                   | 3            | RATE-001, RATE-002, RATE-003, RATE-004 | In Progress |
 
 **Epic subtotal: 11 points / 5 stories**
 
