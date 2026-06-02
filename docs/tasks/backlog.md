@@ -65,14 +65,14 @@ No task requires anything that appears later in the list.
 
 ## Phase 5 — Create and Edit Proposal Header
 
-| # | ID | Description | Type |
-|---|-----|-------------|------|
-| 26 | PROP-001-T1 | Define `ProposalDTO`, `CreateProposalDTO`, `UpdateProposalDTO`, `ProposalStatus` in `@repo/types` | Shared Types |
-| 27 | PROP-001-T2 | `POST /proposals` — create a proposal with status `DRAFT` | Backend |
-| 28 | PROP-002-T1 | `GET /proposals/:id` and `PATCH /proposals/:id` — read and edit proposal header | Backend |
-| 29 | PROP-001-T3 | `/proposals/new` page — new proposal form | Frontend |
-| 30 | PROP-002-T2 | `/proposals/[id]/edit` page with `ProposalEditForm` (header fields) | Frontend |
-| 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT) | Backend |
+| # | ID | Description | Type | Status |
+|---|-----|-------------|------|--------|
+| 26 | PROP-001-T1 | Define `ProposalDTO`, `CreateProposalDTO`, `UpdateProposalDTO`, `ProposalStatus` in `@repo/types` | Shared Types | Done |
+| 27 | PROP-001-T2 | `POST /proposals` — create a proposal with status `DRAFT` | Backend | |
+| 28 | PROP-002-T1 | `GET /proposals/:id` and `PATCH /proposals/:id` — read and edit proposal header | Backend | |
+| 29 | PROP-001-T3 | `/proposals/new` page — new proposal form | Frontend | |
+| 30 | PROP-002-T2 | `/proposals/[id]/edit` page with `ProposalEditForm` (header fields) | Frontend | |
+| 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT) | Backend | |
 
 ---
 

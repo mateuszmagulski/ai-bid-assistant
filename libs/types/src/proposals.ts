@@ -1,0 +1,36 @@
+// ─── Proposal DTOs ───────────────────────────────────────────────────────────
+
+/**
+ * All possible lifecycle states of a proposal.
+ * Non-DRAFT proposals are read-only; use PATCH /proposals/:id/status
+ * to transition between states (including reverting to DRAFT).
+ */
+export type ProposalStatus = 'DRAFT' | 'SENT' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED';
+
+/**
+ * Represents a proposal header as returned by the API.
+ * Line items are not included — use ProposalWithLinesDTO for the full view.
+ * date and createdAt are ISO-8601 strings (serialised from Date/DateTime).
+ */
+export interface ProposalDTO {
+  id: string;
+  clientName: string;
+  date: string;
+  description: string | null;
+  status: ProposalStatus;
+  createdAt: string;
+}
+
+/** Payload for creating a new proposal. Status is always set to DRAFT server-side. */
+export interface CreateProposalDTO {
+  clientName: string;
+  date: string;
+  description?: string;
+}
+
+/** Payload for patching an existing proposal header. All fields are optional. */
+export interface UpdateProposalDTO {
+  clientName?: string;
+  date?: string;
+  description?: string | null;
+}
