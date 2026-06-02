@@ -23,7 +23,7 @@ export default async function RateCardPage() {
       </div>
 
       <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
-        <RateCardTable items={items} />
+        <RateCardTable initialItems={items} />
       </div>
     </main>
   );
