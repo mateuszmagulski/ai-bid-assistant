@@ -97,6 +97,16 @@
             "buildTarget": "api:build:production"
           }
         }
+      },
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{workspaceRoot}/coverage/apps/api"
+        ],
+        "options": {
+          "jestConfig": "apps/api/jest.config.ts",
+          "passWithNoTests": true
+        }
       }
     }
   },
@@ -112,7 +122,10 @@
     "pg": "^8.21.0"
   },
   "devDependencies": {
+    "@jest/globals": "^30.0.0",
     "@types/pg": "^8.11.0",
-    "prisma": "^7.8.0"
+    "jest": "^30.0.0",
+    "prisma": "^7.8.0",
+    "ts-jest": "^29.3.0"
   }
 }
