@@ -88,6 +88,7 @@ const updateServiceItemBodySchema = {
  * RATE-001-T2: GET /rate-card — list service items for the authenticated user.
  * RATE-002-T1: POST /rate-card — create a new service item.
  * RATE-003-T1: PATCH /rate-card/:id — edit a service item with ownership check.
+ * RATE-004-T1: DELETE /rate-card/:id — soft delete (active: false) with ownership check.
  */
 export default fp(async function rateCardPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -196,6 +197,46 @@ export default fp(async function rateCardPlugin(fastify: FastifyInstance) {
             basePrice: new Prisma.Decimal(patch.basePrice),
           }),
         },
+      });
+
+      return reply.status(200).send(toDTO(updated));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // DELETE /rate-card/:id — soft delete (active: false) with ownership check
+  // RATE-004-T1
+  // Per ADR-005: no ProposalLine records are modified; snapshots remain intact.
+  // -------------------------------------------------------------------------
+  fastify.delete<{
+    Params: { id: string };
+  }>(
+    '/rate-card/:id',
+    {
+      schema: {
+        response: {
+          200: serviceItemSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const existing = await db.serviceItem.findUnique({ where: { id } });
+
+      if (!existing) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (existing.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      const updated = await db.serviceItem.update({
+        where: { id },
+        data: { active: false },
       });
 
       return reply.status(200).send(toDTO(updated));
