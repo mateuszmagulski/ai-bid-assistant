@@ -59,7 +59,7 @@ No task requires anything that appears later in the list.
 | 22 | RATE-005-T3 | `RateCardTable` — inline edit and deactivate action per row | Frontend | Done |
 | 23 | RATE-005-T4 | `AddServiceForm` — form for creating a new service item | Frontend | Done |
 | 24 | RATE-005-T5 | Integration tests for all rate card API routes | Test | Done |
-| 25 | RATE-004-T2 | Snapshot invariant test — editing rate card must not change `ProposalLine.basePrice` | Test |
+| 25 | RATE-004-T2 | Snapshot invariant test — editing rate card must not change `ProposalLine.basePrice` | Test | Done |
 
 ---
 
