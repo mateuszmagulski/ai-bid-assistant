@@ -103,13 +103,13 @@
 **As a** user, **I want to** deactivate a service in the rate card rather than permanently deleting it, **so that** existing proposals that reference that service continue to display the correct name and price while the service no longer appears as a selectable option on new proposals.
 
 #### Acceptance Criteria
-- [ ] `DELETE /rate-card/:id` returns HTTP 200 and sets `ServiceItem.active = false` on the target record (soft delete — the row is not removed from the database).
-- [ ] Unauthenticated request to `DELETE /rate-card/:id` returns 401.
-- [ ] A request to deactivate a service belonging to a different user returns HTTP 403.
-- [ ] A request to deactivate a non-existent service returns HTTP 404.
+- [x] `DELETE /rate-card/:id` returns HTTP 200 and sets `ServiceItem.active = false` on the target record (soft delete — the row is not removed from the database).
+- [x] Unauthenticated request to `DELETE /rate-card/:id` returns 401.
+- [x] A request to deactivate a service belonging to a different user returns HTTP 403.
+- [x] A request to deactivate a non-existent service returns HTTP 404.
 - [ ] After deactivation, the service no longer appears in the service-selection dropdown when building a new proposal (PROP-003 story).
 - [ ] After deactivation, any existing `ProposalLine` that references the deactivated service continues to display the correct name and price on the proposal detail view.
-- [ ] The deactivated service is still visible in the rate card management list (distinguished visually as inactive) so it can be reactivated if needed.
+- [x] The deactivated service is still visible in the rate card management list (distinguished visually as inactive) so it can be reactivated if needed.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), `ProposalLine.serviceItemId` is a nullable soft FK. Deactivating a `ServiceItem` does NOT nullify or change any existing `ProposalLine` records — the snapshot (`name`, `basePrice`) on each line is unchanged. This is the structural guarantee; no cascading updates are needed.
