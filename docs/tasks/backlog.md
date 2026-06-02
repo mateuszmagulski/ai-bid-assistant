@@ -70,7 +70,7 @@ No task requires anything that appears later in the list.
 | 26 | PROP-001-T1 | Define `ProposalDTO`, `CreateProposalDTO`, `UpdateProposalDTO`, `ProposalStatus` in `@repo/types` | Shared Types | Done |
 | 27 | PROP-001-T2 | `POST /proposals` — create a proposal with status `DRAFT` | Backend | Done |
 | 28 | PROP-002-T1 | `GET /proposals/:id` and `PATCH /proposals/:id` — read and edit proposal header | Backend | Done |
-| 29 | PROP-001-T3 | `/proposals/new` page — new proposal form | Frontend | |
+| 29 | PROP-001-T3 | `/proposals/new` page — new proposal form | Frontend | Done |
 | 30 | PROP-002-T2 | `/proposals/[id]/edit` page with `ProposalEditForm` (header fields) | Frontend | |
 | 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT) | Backend | |
 

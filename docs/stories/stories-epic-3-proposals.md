@@ -18,13 +18,13 @@
 **As a** user, **I want to** create a new proposal by filling in a form with client name, proposal date, and project description, **so that** I have a clean, correctly attributed starting point without copying anything from a previous document.
 
 #### Acceptance Criteria
-- [ ] `POST /proposals` with a valid payload returns HTTP 201 with the new `Proposal` object including its server-generated `id`, `status: "DRAFT"`, and `createdAt`.
-- [ ] Unauthenticated request to `POST /proposals` returns 401.
-- [ ] Request with a malformed payload (e.g., missing `clientName`, blank `clientName`) returns 400 with a descriptive validation error message.
-- [ ] The `clientName` field must be non-empty; submitting a blank value shows an inline validation error before the request is sent.
-- [ ] The `date` field must be a valid ISO 8601 date string; submitting an invalid date returns 400.
-- [ ] After creation the user is navigated to the proposal detail/edit page for the newly created proposal.
-- [ ] Data is still present after a full page reload.
+- [x] `POST /proposals` with a valid payload returns HTTP 201 with the new `Proposal` object including its server-generated `id`, `status: "DRAFT"`, and `createdAt`.
+- [x] Unauthenticated request to `POST /proposals` returns 401.
+- [x] Request with a malformed payload (e.g., missing `clientName`, blank `clientName`) returns 400 with a descriptive validation error message.
+- [x] The `clientName` field must be non-empty; submitting a blank value shows an inline validation error before the request is sent.
+- [x] The `date` field must be a valid ISO 8601 date string; submitting an invalid date returns 400.
+- [x] After creation the user is navigated to the proposal detail/edit page for the newly created proposal.
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), define a strict ajv JSON schema for `POST /proposals` with `required: ["clientName", "date"]` and `additionalProperties: false`.
