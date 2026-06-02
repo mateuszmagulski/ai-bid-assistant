@@ -51,7 +51,7 @@ No task requires anything that appears later in the list.
 | 14 | RATE-001-T1 | Define `ServiceItemDTO`, `CreateServiceItemDTO`, `UpdateServiceItemDTO` in `@repo/types` | Shared Types | Done |
 | 15 | RATE-001-T3 | `getOrCreateUser(clerkId)` helper — upsert User via Prisma | Backend | Done |
 | 16 | RATE-001-T2 | `GET /rate-card` — list service items for the authenticated user | Backend | Done |
-| 17 | RATE-002-T1 | `POST /rate-card` — create a new service item | Backend |
+| 17 | RATE-002-T1 | `POST /rate-card` — create a new service item | Backend | Done |
 | 18 | RATE-003-T1 | `PATCH /rate-card/:id` — edit a service item with ownership check | Backend |
 | 19 | RATE-004-T1 | `DELETE /rate-card/:id` — soft delete (`active: false`) | Backend |
 | 20 | RATE-005-T1 | Typed API client for rate card in `apps/web/src/lib/rate-card-api.ts` | Frontend |

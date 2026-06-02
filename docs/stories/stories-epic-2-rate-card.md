@@ -46,14 +46,14 @@
 **As a** user, **I want to** add a new service to my rate card by providing a name, optional description, base price, and currency, **so that** I can expand the list of available services for future proposals.
 
 #### Acceptance Criteria
-- [ ] `POST /rate-card` with a valid payload returns HTTP 201 with the newly created `ServiceItem` including its server-generated `id` and `createdAt`.
-- [ ] Unauthenticated request to `POST /rate-card` returns 401.
-- [ ] Request with a malformed payload (e.g., missing `name`, negative `basePrice`, non-numeric `basePrice`) returns 400 with a descriptive validation error message.
-- [ ] The newly created service appears in the rate card list without requiring a manual page refresh.
-- [ ] The `name` field must be non-empty; submitting a blank name shows an inline validation error in the UI before the request is sent.
-- [ ] The `basePrice` must be greater than 0; submitting 0 or a negative value shows an inline validation error.
-- [ ] A new service is created with `active: true` by default.
-- [ ] Data is still present after a full page reload.
+- [x] `POST /rate-card` with a valid payload returns HTTP 201 with the newly created `ServiceItem` including its server-generated `id` and `createdAt`.
+- [x] Unauthenticated request to `POST /rate-card` returns 401.
+- [x] Request with a malformed payload (e.g., missing `name`, negative `basePrice`, non-numeric `basePrice`) returns 400 with a descriptive validation error message.
+- [x] The newly created service appears in the rate card list without requiring a manual page refresh.
+- [x] The `name` field must be non-empty; submitting a blank name shows an inline validation error in the UI before the request is sent.
+- [x] The `basePrice` must be greater than 0; submitting 0 or a negative value shows an inline validation error.
+- [x] A new service is created with `active: true` by default.
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), define a strict ajv JSON schema for the `POST /rate-card` request body with `required: ["name", "basePrice"]` and `additionalProperties: false`.
