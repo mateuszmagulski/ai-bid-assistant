@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server';
-import { listServiceItems } from '../../../src/lib/rate-card-api';
+import { listServiceItems } from '../../../src/lib/rate-card-api.server';
 import { RateCardPageClient } from '../../../src/components/rate-card/RateCardPageClient';
 
 export const metadata = {

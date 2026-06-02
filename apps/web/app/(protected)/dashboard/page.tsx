@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server';
-import { apiFetch } from '../../../src/lib/api-client';
+import { apiFetch } from '../../../src/lib/api-server';
 
 export default async function DashboardPage() {
   const { userId } = await auth();

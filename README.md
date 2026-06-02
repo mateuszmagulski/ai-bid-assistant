@@ -9,9 +9,10 @@ AI Bid Assistant is a SaaS tool that helps freelancers and agencies generate pro
 | Layer | Technology |
 |-------|------------|
 | Monorepo tooling | [Nx](https://nx.dev) 22 |
+| Package manager | [pnpm](https://pnpm.io) 9 |
 | Frontend | [Next.js](https://nextjs.org) 16 (App Router, React 19) |
 | API | [Fastify](https://fastify.dev) 5 with pino logging |
-| Database ORM | [Prisma](https://www.prisma.io) (PostgreSQL) |
+| Database ORM | [Prisma](https://www.prisma.io) 7 (PostgreSQL, adapter-pg) |
 | Authentication | [Clerk](https://clerk.com) (JWT-based, server-side verification) |
 | Deployment | [Railway](https://railway.app) (API + PostgreSQL) |
 
@@ -27,7 +28,8 @@ ai-bid-assistant/
 ├── libs/
 │   └── types/        # Shared TypeScript types (@repo/types)
 ├── nx.json           # Nx workspace configuration
-├── package.json      # Root workspace manifest (npm workspaces)
+├── package.json      # Root workspace manifest (pnpm workspaces)
+├── pnpm-workspace.yaml
 └── tsconfig.base.json
 ```
 
@@ -36,7 +38,7 @@ ai-bid-assistant/
 ## Prerequisites
 
 - **Node.js** 20 or later (`node --version`)
-- **npm** 10 or later (comes with Node.js)
+- **pnpm** 9 or later (`npm install -g pnpm`)
 - A running **PostgreSQL** instance (local or Railway) for the API
 - A **Clerk** account for authentication keys
 
@@ -63,13 +65,13 @@ Fill in the actual values in both `.env` files. See [apps/api/.env.example](apps
 ### 3. Install dependencies
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 4. Start the API server
 
 ```bash
-npx nx serve api
+pnpm nx serve api
 ```
 
 The Fastify API starts on `http://localhost:3001`. Verify it is running:
@@ -82,7 +84,7 @@ curl http://localhost:3001/health
 ### 5. Start the Next.js frontend
 
 ```bash
-npx nx dev web
+pnpm nx dev web
 ```
 
 The frontend starts on `http://localhost:3000`.
