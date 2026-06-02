@@ -58,7 +58,7 @@ INFRA (prerequisite for everything)
 | Story ID  | Title                                              | Story Points | Depends On                                | Status |
 |-----------|----------------------------------------------------|--------------|-------------------------------------------|--------|
 | PROP-001  | Create a new proposal (header data)                | 2            | INFRA-003, INFRA-004, INFRA-006           | In Progress |
-| PROP-002  | View and edit proposal header data                 | 2            | PROP-001                                  | —      |
+| PROP-002  | View and edit proposal header data                 | 2            | PROP-001                                  | In Progress |
 | PROP-003  | Add a service line to a proposal from the rate card| 3            | PROP-001, RATE-001                        | —      |
 | PROP-004  | Override price on a proposal line item             | 2            | PROP-003                                  | —      |
 | PROP-005  | Remove a line item from a proposal                 | 1            | PROP-003                                  | —      |
