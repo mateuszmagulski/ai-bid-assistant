@@ -2,7 +2,7 @@
 
 **Number:** STORIES-002
 **Date:** 2026-06-01
-**Status:** Draft
+**Status:** Done
 **Source PDRs:** PDR-001 — AI Bid Assistant MVP
 **ADRs consulted:** ADR-002 (Fastify REST API), ADR-003 (Clerk Auth), ADR-005 (Snapshot Rate Card)
 **Total stories:** 5
@@ -131,13 +131,13 @@
 **As a** user, **I want to** manage my entire rate card from a single dedicated page in the application, **so that** I can create, edit, and deactivate services without leaving the rate card context.
 
 #### Acceptance Criteria
-- [ ] The `/rate-card` page is accessible only to authenticated users; unauthenticated access redirects to the Clerk sign-in page.
-- [ ] The page displays the full rate card list (from RATE-001) with inline "Edit" and "Deactivate" actions per row.
-- [ ] Clicking "Edit" opens an inline form or modal pre-populated with the service's current values (RATE-003 behaviour).
-- [ ] Clicking "Deactivate" triggers a confirmation prompt before sending the deactivation request; confirming executes the soft delete (RATE-004 behaviour).
-- [ ] An "Add service" button opens a form for creating a new service (RATE-002 behaviour).
-- [ ] All create, edit, and deactivate actions reflect immediately in the list without requiring a full page reload.
-- [ ] Form submission errors (validation failures from the API) are displayed to the user inline, not silently swallowed.
+- [x] The `/rate-card` page is accessible only to authenticated users; unauthenticated access redirects to the Clerk sign-in page.
+- [x] The page displays the full rate card list (from RATE-001) with inline "Edit" and "Deactivate" actions per row.
+- [x] Clicking "Edit" opens an inline form or modal pre-populated with the service's current values (RATE-003 behaviour).
+- [x] Clicking "Deactivate" triggers a confirmation prompt before sending the deactivation request; confirming executes the soft delete (RATE-004 behaviour).
+- [x] An "Add service" button opens a form for creating a new service (RATE-002 behaviour).
+- [x] All create, edit, and deactivate actions reflect immediately in the list without requiring a full page reload.
+- [x] Form submission errors (validation failures from the API) are displayed to the user inline, not silently swallowed.
 
 #### Technical Notes
 - Per ADR-001 (Nx), the UI lives in `apps/web` under a Next.js App Router route at `app/(protected)/rate-card/page.tsx`.
