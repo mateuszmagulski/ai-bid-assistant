@@ -39,6 +39,22 @@ const createProposalBodySchema = {
 } as const;
 
 // ---------------------------------------------------------------------------
+// JSON Schema — PATCH /proposals/:id request body
+// Per PROP-002-T1: all fields optional, minProperties: 1 rejects empty bodies.
+// status and userId are excluded via additionalProperties: false.
+// ---------------------------------------------------------------------------
+const updateProposalBodySchema = {
+  type: 'object',
+  additionalProperties: false,
+  minProperties: 1,
+  properties: {
+    clientName: { type: 'string', minLength: 1 },
+    date: { type: 'string', format: 'date' },
+    description: { type: ['string', 'null'] },
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
 // Helper: serialise a Prisma Proposal row to ProposalDTO
 // ---------------------------------------------------------------------------
 function toDTO(proposal: {
@@ -63,6 +79,8 @@ function toDTO(proposal: {
  * Proposals routes plugin.
  *
  * PROP-001-T2: POST /proposals — create a proposal with status DRAFT.
+ * PROP-002-T1: GET /proposals/:id — read a proposal header.
+ * PROP-002-T1: PATCH /proposals/:id — edit a proposal header (DRAFT only).
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -97,6 +115,95 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(201).send(toDTO(proposal));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // GET /proposals/:id — return a single proposal for its owner
+  // Returns 404 if not found, 403 if the requesting user is not the owner.
+  // -------------------------------------------------------------------------
+  fastify.get<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id',
+    {
+      schema: {
+        response: {
+          200: proposalSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const proposal = await db.proposal.findUnique({ where: { id } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      return reply.status(200).send(toDTO(proposal));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // PATCH /proposals/:id — update a proposal header (DRAFT proposals only)
+  // Returns 404 if not found, 403 if not the owner, 409 if not DRAFT.
+  // status and userId changes are rejected by the schema (additionalProperties: false).
+  // -------------------------------------------------------------------------
+  fastify.patch<{
+    Params: { id: string };
+    Body: {
+      clientName?: string;
+      date?: string;
+      description?: string | null;
+    };
+  }>(
+    '/proposals/:id',
+    {
+      schema: {
+        body: updateProposalBodySchema,
+        response: {
+          200: proposalSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const patch = request.body;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const existing = await db.proposal.findUnique({ where: { id } });
+
+      if (!existing) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (existing.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      if (existing.status !== 'DRAFT') {
+        return reply.status(409).send({ message: 'Only DRAFT proposals can be edited.' });
+      }
+
+      const updated = await db.proposal.update({
+        where: { id },
+        data: {
+          ...(patch.clientName !== undefined && { clientName: patch.clientName }),
+          ...(patch.date !== undefined && { date: new Date(patch.date) }),
+          ...(patch.description !== undefined && { description: patch.description }),
+        },
+      });
+
+      return reply.status(200).send(toDTO(updated));
     },
   );
 });

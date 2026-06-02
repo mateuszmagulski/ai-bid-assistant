@@ -16,6 +16,10 @@ const fastify = Fastify({
     customOptions: {
       strict: true,
       allErrors: true,
+      // Reject requests that contain properties not declared in the schema,
+      // rather than silently stripping them. This enforces additionalProperties: false
+      // as a hard validation error (400) instead of a silent coercion.
+      removeAdditional: false,
     },
   },
 });
