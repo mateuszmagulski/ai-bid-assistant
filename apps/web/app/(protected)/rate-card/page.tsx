@@ -1,6 +1,6 @@
 import { auth } from '@clerk/nextjs/server';
 import { listServiceItems } from '../../../src/lib/rate-card-api';
-import { RateCardTable } from '../../../src/components/rate-card/RateCardTable';
+import { RateCardPageClient } from '../../../src/components/rate-card/RateCardPageClient';
 
 export const metadata = {
   title: 'Rate Card',
@@ -22,9 +22,7 @@ export default async function RateCardPage() {
         </p>
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
-        <RateCardTable initialItems={items} />
-      </div>
+      <RateCardPageClient initialItems={items} />
     </main>
   );
 }

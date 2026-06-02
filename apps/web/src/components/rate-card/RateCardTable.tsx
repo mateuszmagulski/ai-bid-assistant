@@ -11,7 +11,10 @@ import { ApiError } from '../../lib/api-client';
 // ---------------------------------------------------------------------------
 
 interface RateCardTableProps {
-  initialItems: ServiceItemDTO[];
+  /** Controlled list of items — the parent owns the state. */
+  items: ServiceItemDTO[];
+  onUpdated: (updated: ServiceItemDTO) => void;
+  onDeactivated: (id: string) => void;
 }
 
 interface EditFormState {
@@ -317,23 +320,8 @@ function RateCardRow({ item, onUpdated, onDeactivated, getToken }: RowProps) {
 // Main table component
 // ---------------------------------------------------------------------------
 
-export function RateCardTable({ initialItems }: RateCardTableProps) {
+export function RateCardTable({ items, onUpdated, onDeactivated }: RateCardTableProps) {
   const { getToken } = useAuth();
-  const [items, setItems] = useState<ServiceItemDTO[]>(initialItems);
-
-  function handleUpdated(updated: ServiceItemDTO) {
-    setItems((prev) =>
-      prev.map((item) => (item.id === updated.id ? updated : item)),
-    );
-  }
-
-  function handleDeactivated(id: string) {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, active: false } : item,
-      ),
-    );
-  }
 
   if (items.length === 0) {
     return (
@@ -360,8 +348,8 @@ export function RateCardTable({ initialItems }: RateCardTableProps) {
             <RateCardRow
               key={item.id}
               item={item}
-              onUpdated={handleUpdated}
-              onDeactivated={handleDeactivated}
+              onUpdated={onUpdated}
+              onDeactivated={onDeactivated}
               getToken={getToken}
             />
           ))}
