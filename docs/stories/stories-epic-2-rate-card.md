@@ -75,13 +75,13 @@
 **As a** user, **I want to** edit the name, description, base price, or currency of an existing service in my rate card, **so that** I can correct errors or update pricing without deleting and recreating the service.
 
 #### Acceptance Criteria
-- [ ] `PATCH /rate-card/:id` with a valid partial payload returns HTTP 200 with the updated `ServiceItem`.
-- [ ] Unauthenticated request to `PATCH /rate-card/:id` returns 401.
-- [ ] Request with a malformed payload returns 400 with a descriptive validation error message.
-- [ ] A request to update a service item that belongs to a different user returns HTTP 403 (not 404, to avoid leaking existence).
-- [ ] A request to update a non-existent service item returns HTTP 404.
-- [ ] After saving, the updated values appear immediately in the rate card list without a full page reload.
-- [ ] Modifying a service's base price in the rate card does NOT change the price shown on any existing proposal that previously used that service.
+- [x] `PATCH /rate-card/:id` with a valid partial payload returns HTTP 200 with the updated `ServiceItem`.
+- [x] Unauthenticated request to `PATCH /rate-card/:id` returns 401.
+- [x] Request with a malformed payload returns 400 with a descriptive validation error message.
+- [x] A request to update a service item that belongs to a different user returns HTTP 403 (not 404, to avoid leaking existence).
+- [x] A request to update a non-existent service item returns HTTP 404.
+- [x] After saving, the updated values appear immediately in the rate card list without a full page reload.
+- [x] Modifying a service's base price in the rate card does NOT change the price shown on any existing proposal that previously used that service.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), the core invariant of the system is that editing `ServiceItem.basePrice` must not affect any existing `ProposalLine.basePrice`. This is guaranteed structurally because `ProposalLine` stores its own copy, but the acceptance criterion must be verified explicitly in testing.
