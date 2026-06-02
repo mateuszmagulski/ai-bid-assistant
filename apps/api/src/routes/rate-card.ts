@@ -66,11 +66,28 @@ const createServiceItemBodySchema = {
   },
 } as const;
 
+// ---------------------------------------------------------------------------
+// JSON Schema — PATCH /rate-card/:id request body
+// All fields are optional; minProperties: 1 rejects empty patch bodies.
+// ---------------------------------------------------------------------------
+const updateServiceItemBodySchema = {
+  type: 'object',
+  additionalProperties: false,
+  minProperties: 1,
+  properties: {
+    name: { type: 'string', minLength: 1 },
+    description: { type: ['string', 'null'] },
+    basePrice: { type: 'number', exclusiveMinimum: 0 },
+    active: { type: 'boolean' },
+  },
+} as const;
+
 /**
  * Rate card routes plugin.
  *
  * RATE-001-T2: GET /rate-card — list service items for the authenticated user.
  * RATE-002-T1: POST /rate-card — create a new service item.
+ * RATE-003-T1: PATCH /rate-card/:id — edit a service item with ownership check.
  */
 export default fp(async function rateCardPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -128,6 +145,60 @@ export default fp(async function rateCardPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(201).send(toDTO(item));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // PATCH /rate-card/:id — edit a service item with ownership check
+  // RATE-003-T1
+  // -------------------------------------------------------------------------
+  fastify.patch<{
+    Params: { id: string };
+    Body: {
+      name?: string;
+      description?: string | null;
+      basePrice?: number;
+      active?: boolean;
+    };
+  }>(
+    '/rate-card/:id',
+    {
+      schema: {
+        body: updateServiceItemBodySchema,
+        response: {
+          200: serviceItemSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const patch = request.body;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const existing = await db.serviceItem.findUnique({ where: { id } });
+
+      if (!existing) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (existing.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      const updated = await db.serviceItem.update({
+        where: { id },
+        data: {
+          ...(patch.name !== undefined && { name: patch.name }),
+          ...(patch.description !== undefined && { description: patch.description }),
+          ...(patch.active !== undefined && { active: patch.active }),
+          ...(patch.basePrice !== undefined && {
+            basePrice: new Prisma.Decimal(patch.basePrice),
+          }),
+        },
+      });
+
+      return reply.status(200).send(toDTO(updated));
     },
   );
 });
