@@ -53,7 +53,7 @@ No task requires anything that appears later in the list.
 | 16 | RATE-001-T2 | `GET /rate-card` — list service items for the authenticated user | Backend | Done |
 | 17 | RATE-002-T1 | `POST /rate-card` — create a new service item | Backend | Done |
 | 18 | RATE-003-T1 | `PATCH /rate-card/:id` — edit a service item with ownership check | Backend | Done |
-| 19 | RATE-004-T1 | `DELETE /rate-card/:id` — soft delete (`active: false`) | Backend |
+| 19 | RATE-004-T1 | `DELETE /rate-card/:id` — soft delete (`active: false`) | Backend | Done |
 | 20 | RATE-005-T1 | Typed API client for rate card in `apps/web/src/lib/rate-card-api.ts` | Frontend | Done |
 | 21 | RATE-005-T2 | `/rate-card` page — server component that fetches and renders the list | Frontend |
 | 22 | RATE-005-T3 | `RateCardTable` — inline edit and deactivate action per row | Frontend |
