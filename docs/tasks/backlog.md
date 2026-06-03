@@ -1,7 +1,7 @@
 # Backlog — AI Bid Assistant
 
-**Total tasks:** 63
-**Updated:** 2026-06-02
+**Total tasks:** 64
+**Updated:** 2026-06-03
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
 Docker and Railway come last, when there is something real to containerise.
@@ -31,6 +31,7 @@ No task requires anything that appears later in the list.
 | 8   | INFRA-004-T1 | Define Prisma schema (User, ServiceItem, Proposal, ProposalLine)         | DB      | Done   |
 | 9   | INFRA-004-T2 | Run initial Prisma migration and generate client                         | DB      | Done   |
 | 10  | INFRA-004-T3 | Prisma client singleton in `apps/api/src/db.ts`                          | Backend | Done   |
+| 10a | INFRA-009-T1 | Configure `@fastify/cors` with `CORS_ORIGIN` env var                     | Backend |        |
 
 ---
 
