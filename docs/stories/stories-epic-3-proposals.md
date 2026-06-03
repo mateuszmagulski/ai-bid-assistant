@@ -138,8 +138,8 @@
 - [x] Unauthenticated request to `DELETE /proposals/:proposalId/lines/:lineId` returns 401.
 - [x] A request to delete a line belonging to a proposal owned by a different user returns HTTP 403.
 - [x] A request to delete a non-existent line returns HTTP 404.
-- [ ] After deletion the line disappears from the proposal in the UI without a full page reload.
-- [ ] The proposal total recalculates correctly after the line is removed.
+- [x] After deletion the line disappears from the proposal in the UI without a full page reload.
+- [x] The proposal total recalculates correctly after the line is removed.
 
 #### Technical Notes
 - Per ADR-003, ownership must be verified at the proposal level before deleting the line.
