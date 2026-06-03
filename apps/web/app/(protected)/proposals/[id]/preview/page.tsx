@@ -54,7 +54,7 @@ export default async function PreviewProposalPage({ params }: PreviewProposalPag
           &larr; Edit
         </Link>
 
-        <ExportPdfButton proposalId={id} clientName={proposal.clientName} />
+        <ExportPdfButton proposalId={id} clientName={proposal.clientName} date={proposal.date} />
       </div>
 
       {/* ── Proposal preview ── */}

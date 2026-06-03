@@ -7,6 +7,8 @@ import { API_BASE_URL } from '../../lib/api-client';
 interface ExportPdfButtonProps {
   proposalId: string;
   clientName: string;
+  /** ISO-8601 date string, e.g. "2026-06-03". Used in the downloaded filename. */
+  date: string;
 }
 
 /**
@@ -14,7 +16,7 @@ interface ExportPdfButtonProps {
  * Calls POST /proposals/:id/export, receives the PDF binary, and
  * triggers a browser file download. Wired up fully in PROP-007-T3.
  */
-export function ExportPdfButton({ proposalId, clientName }: ExportPdfButtonProps) {
+export function ExportPdfButton({ proposalId, clientName, date }: ExportPdfButtonProps) {
   const { getToken } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +40,7 @@ export function ExportPdfButton({ proposalId, clientName }: ExportPdfButtonProps
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `proposal-${clientName}.pdf`;
+      a.download = `proposal-${clientName}-${date}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
