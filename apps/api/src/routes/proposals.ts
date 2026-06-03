@@ -1,6 +1,6 @@
 import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
-import type { ProposalDTO } from '@repo/types';
+import type { ProposalDTO, ProposalLineDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
 import { db } from '../db.js';
 
@@ -71,6 +71,63 @@ const updateProposalStatusBodySchema = {
     },
   },
 } as const;
+
+// ---------------------------------------------------------------------------
+// JSON Schema — ProposalLineDTO (used for response serialisation)
+// Decimal fields (basePrice, overridePrice) are serialised as strings.
+// ---------------------------------------------------------------------------
+const proposalLineSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['id', 'proposalId', 'serviceItemId', 'name', 'basePrice', 'overridePrice', 'quantity'],
+  properties: {
+    id: { type: 'string' },
+    proposalId: { type: 'string' },
+    serviceItemId: { type: ['string', 'null'] },
+    name: { type: 'string' },
+    basePrice: { type: 'string' },
+    overridePrice: { type: ['string', 'null'] },
+    quantity: { type: 'integer' },
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
+// JSON Schema — POST /proposals/:id/lines request body
+// Per PROP-003-T2: serviceItemId and quantity are required; quantity >= 1.
+// ---------------------------------------------------------------------------
+const addLineBodySchema = {
+  type: 'object',
+  required: ['serviceItemId', 'quantity'],
+  additionalProperties: false,
+  properties: {
+    serviceItemId: { type: 'string' },
+    quantity: { type: 'integer', minimum: 1 },
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
+// Helper: serialise a Prisma ProposalLine row to ProposalLineDTO
+// Decimal fields are converted to strings to avoid floating-point issues.
+// ---------------------------------------------------------------------------
+function toLineDTO(line: {
+  id: string;
+  proposalId: string;
+  serviceItemId: string | null;
+  name: string;
+  basePrice: { toString(): string };
+  overridePrice: { toString(): string } | null;
+  quantity: number;
+}): ProposalLineDTO {
+  return {
+    id: line.id,
+    proposalId: line.proposalId,
+    serviceItemId: line.serviceItemId,
+    name: line.name,
+    basePrice: line.basePrice.toString(),
+    overridePrice: line.overridePrice !== null ? line.overridePrice.toString() : null,
+    quantity: line.quantity,
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Helper: serialise a Prisma Proposal row to ProposalDTO
@@ -267,6 +324,76 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(200).send(toDTO(updated));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // POST /proposals/:id/lines — add a service line to a proposal
+  // Per PROP-003-T2 / ADR-005: name and basePrice are copied from the rate
+  // card at insertion time (snapshot semantics). A subsequent rate card update
+  // must not alter the ProposalLine.basePrice.
+  // Returns 404 if proposal/service not found, 403 for ownership mismatches,
+  // 400 if the service item is inactive.
+  // -------------------------------------------------------------------------
+  fastify.post<{
+    Params: { id: string };
+    Body: { serviceItemId: string; quantity: number };
+  }>(
+    '/proposals/:id/lines',
+    {
+      schema: {
+        body: addLineBodySchema,
+        response: {
+          201: proposalLineSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const { serviceItemId, quantity } = request.body;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      // Verify proposal exists and belongs to the requesting user
+      const proposal = await db.proposal.findUnique({ where: { id } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Proposal not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // Load the service item — verify it exists, is owned by this user, and is active
+      const serviceItem = await db.serviceItem.findUnique({ where: { id: serviceItemId } });
+
+      if (!serviceItem) {
+        return reply.status(404).send({ error: 'Service item not found' });
+      }
+
+      if (serviceItem.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      if (serviceItem.active === false) {
+        return reply.status(400).send({ error: 'Service item is inactive' });
+      }
+
+      // ADR-005 snapshot copy: write name and basePrice from the rate card
+      // at this moment in time. Future rate card changes will not affect this line.
+      const line = await db.proposalLine.create({
+        data: {
+          proposalId: id,
+          serviceItemId: serviceItem.id,
+          name: serviceItem.name,
+          basePrice: serviceItem.basePrice,
+          overridePrice: null,
+          quantity,
+        },
+      });
+
+      return reply.status(201).send(toLineDTO(line));
     },
   );
 });
