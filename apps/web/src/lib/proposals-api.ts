@@ -120,3 +120,31 @@ export async function removeLineItem(
   );
   await assertOk(response);
 }
+
+/**
+ * Permanently delete a proposal and all its line items.
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ * Corresponds to PROP-008-T2: "Delete proposal" button on the history page.
+ */
+export async function deleteProposal(id: string, token: string): Promise<void> {
+  const response = await fetch(`${API_BASE_URL}/proposals/${id}`, {
+    method: 'DELETE',
+    headers: authHeaders(token),
+  });
+  await assertOk(response);
+}
+
+/**
+ * Duplicate an existing proposal (full copy, status reset to DRAFT).
+ * Returns the newly created proposal so the caller can redirect to its edit page.
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ * Corresponds to PROP-009-T2: "Duplicate" button in the proposal history table.
+ */
+export async function duplicateProposal(id: string, token: string): Promise<ProposalDTO> {
+  const response = await fetch(`${API_BASE_URL}/proposals/${id}/duplicate`, {
+    method: 'POST',
+    headers: authHeaders(token),
+  });
+  await assertOk(response);
+  return response.json() as Promise<ProposalDTO>;
+}
