@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import type { ProposalDTO } from '@repo/types';
-import { apiFetch } from '../../../../../src/lib/api-server';
+import type { ProposalDTO, ProposalLineDTO } from '@repo/types';
+import { getProposal, getProposalLines } from '../../../../../src/lib/proposals-api.server';
 import { ProposalEditForm } from '../../../../../src/components/proposals/ProposalEditForm';
 import { ApiError } from '../../../../../src/lib/api-client';
 
@@ -12,8 +12,12 @@ export default async function EditProposalPage({ params }: EditProposalPageProps
   const { id } = await params;
 
   let proposal: ProposalDTO;
+  let initialLines: ProposalLineDTO[];
   try {
-    proposal = await apiFetch<ProposalDTO>(`/proposals/${id}`);
+    [proposal, initialLines] = await Promise.all([
+      getProposal(id),
+      getProposalLines(id),
+    ]);
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) {
       notFound();
@@ -21,5 +25,5 @@ export default async function EditProposalPage({ params }: EditProposalPageProps
     throw err;
   }
 
-  return <ProposalEditForm proposal={proposal} />;
+  return <ProposalEditForm proposal={proposal} initialLines={initialLines} />;
 }

@@ -105,14 +105,14 @@
 **As a** user, **I want to** override the price of a single line item in a proposal, **so that** I can offer a discount or adjust the rate for this specific engagement without changing the global rate card.
 
 #### Acceptance Criteria
-- [ ] `PATCH /proposals/:proposalId/lines/:lineId` with `{ "overridePrice": <value> }` returns HTTP 200 with the updated `ProposalLine` showing the new `overridePrice`.
-- [ ] Unauthenticated request to `PATCH /proposals/:proposalId/lines/:lineId` returns 401.
-- [ ] Request with a malformed payload (e.g., negative `overridePrice`, non-numeric value) returns 400 with a descriptive validation error message.
-- [ ] A request to modify a line belonging to a proposal owned by a different user returns HTTP 403.
-- [ ] After overriding, the effective price displayed in the UI is `overridePrice`, not `basePrice`.
-- [ ] Sending `{ "overridePrice": null }` clears the override and reverts the effective price to `basePrice`.
-- [ ] Modifying a service's base price in the rate card does not change the price shown on this proposal.
-- [ ] Data is still present after a full page reload.
+- [x] `PATCH /proposals/:proposalId/lines/:lineId` with `{ "overridePrice": <value> }` returns HTTP 200 with the updated `ProposalLine` showing the new `overridePrice`.
+- [x] Unauthenticated request to `PATCH /proposals/:proposalId/lines/:lineId` returns 401.
+- [x] Request with a malformed payload (e.g., negative `overridePrice`, non-numeric value) returns 400 with a descriptive validation error message.
+- [x] A request to modify a line belonging to a proposal owned by a different user returns HTTP 403.
+- [x] After overriding, the effective price displayed in the UI is `overridePrice`, not `basePrice`.
+- [x] Sending `{ "overridePrice": null }` clears the override and reverts the effective price to `basePrice`.
+- [x] Modifying a service's base price in the rate card does not change the price shown on this proposal.
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), `effectivePrice = overridePrice ?? basePrice`. The `overridePrice` column is nullable; setting it to `null` restores the snapshot base price. The API must accept `null` as a valid value to support the "clear override" operation.
