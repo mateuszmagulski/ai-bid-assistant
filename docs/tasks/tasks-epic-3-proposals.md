@@ -91,6 +91,27 @@ None
 #### What to implement
 Create `apps/web/app/(protected)/proposals/[id]/edit/page.tsx`. This is a server component that fetches the proposal via `apiFetch('/proposals/' + id)` and passes data to a `<ProposalEditForm>` client component. Create `apps/web/src/components/proposals/ProposalEditForm.tsx` as a `'use client'` component that renders the header fields (`clientName`, `date`, `description`) in editable inputs. On field blur or form submit, call `updateProposal(id, changedFields)` from `proposals-api.ts`. Updated values must reflect in the UI without a full page reload. Show inline errors for any 400 responses from the API.
 
+#### Design
+
+**Layout:** Full-width form card centered on page (`max-w-2xl`), white background, `rounded-2xl`, `shadow-sm`, padding `p-8`.
+
+**Header row:** "Edit Proposal" heading (`text-2xl font-semibold`) on the left; proposal status badge (`DRAFT` / `SENT` / `ACCEPTED` / `REJECTED` / `EXPIRED`) as a pill chip on the right (gray=DRAFT, blue=SENT, green=ACCEPTED, red=REJECTED, yellow=EXPIRED).
+
+**Fields:**
+- `clientName` — text input, label "Client name", full width
+- `date` — date picker input, label "Proposal date", half width
+- `description` — textarea (4 rows), label "Description", full width, optional
+
+Each field: `label` above input, `text-sm text-gray-500` label style, input `border border-gray-200 rounded-lg px-3 py-2 w-full focus:ring-2 focus:ring-indigo-500`.
+
+**Inline errors:** red `text-sm text-red-600` below the relevant field, visible only on 400 responses.
+
+**Actions row** (bottom-right, `mt-6 flex justify-end gap-3`):
+- "Cancel" — ghost button, navigates back to `/proposals/[id]`
+- "Save changes" — primary indigo button, disabled + spinner while request is in-flight
+
+**Toast on success:** "Proposal updated" (`sonner` toast, bottom-right).
+
 #### Done when
 Editing `clientName` and saving updates the displayed value immediately without a page reload, and the updated value persists after a manual page refresh.
 
