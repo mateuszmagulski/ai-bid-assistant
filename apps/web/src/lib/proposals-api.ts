@@ -1,4 +1,4 @@
-import type { CreateProposalDTO, ProposalDTO } from '@repo/types';
+import type { CreateProposalDTO, ProposalDTO, UpdateProposalDTO } from '@repo/types';
 import { API_BASE_URL, ApiError } from './api-client';
 
 function authHeaders(token: string): HeadersInit {
@@ -29,6 +29,24 @@ export async function createProposal(
 ): Promise<ProposalDTO> {
   const response = await fetch(`${API_BASE_URL}/proposals`, {
     method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(data),
+  });
+  await assertOk(response);
+  return response.json() as Promise<ProposalDTO>;
+}
+
+/**
+ * Update an existing proposal header.
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ */
+export async function updateProposal(
+  id: string,
+  data: UpdateProposalDTO,
+  token: string,
+): Promise<ProposalDTO> {
+  const response = await fetch(`${API_BASE_URL}/proposals/${id}`, {
+    method: 'PATCH',
     headers: authHeaders(token),
     body: JSON.stringify(data),
   });

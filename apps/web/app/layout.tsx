@@ -1,4 +1,5 @@
 import { ClerkProvider } from '@clerk/nextjs';
+import { Toaster } from 'sonner';
 import './global.css';
 
 export const metadata = {
@@ -14,7 +15,10 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        <body>{children}</body>
+        <body>
+          {children}
+          <Toaster position="bottom-right" />
+        </body>
       </html>
     </ClerkProvider>
   );
