@@ -74,3 +74,18 @@ export interface ProposalWithLinesDTO extends ProposalDTO {
   lines: ProposalLineDTO[];
   total: string;
 }
+
+// ─── Proposal Summary ────────────────────────────────────────────────────────
+
+/**
+ * Lightweight summary of a proposal returned by GET /proposals (history list).
+ * total is the computed grand total serialised as a string to avoid
+ * floating-point precision loss when serialising the Prisma Decimal aggregate.
+ */
+export interface ProposalSummaryDTO {
+  id: string;
+  clientName: string;
+  date: string;
+  status: ProposalStatus;
+  total: string;
+}
