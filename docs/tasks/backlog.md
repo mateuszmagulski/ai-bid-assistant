@@ -79,16 +79,16 @@ No task requires anything that appears later in the list.
 
 ## Phase 6 — Proposal Line Items
 
-| #   | ID          | Description                                                                   | Type         |
-| --- | ----------- | ----------------------------------------------------------------------------- | ------------ |
-| 31  | PROP-003-T1 | Define `ProposalLineDTO`, `AddLineDTO`, `UpdateLineDTO` in `@repo/types`      | Shared Types |
-| 32  | PROP-003-T2 | `POST /proposals/:id/lines` — snapshot copy from rate card (ADR-005)          | Backend      |
-| 33  | PROP-004-T1 | `PATCH /proposals/:proposalId/lines/:lineId` — set or clear override price    | Backend      |
-| 34  | PROP-005-T1 | `DELETE /proposals/:proposalId/lines/:lineId` — remove a line item            | Backend      |
-| 35  | PROP-003-T3 | `AddLineForm` — active service item selector from the rate card               | Frontend     |
-| 36  | PROP-004-T2 | Effective price (`overridePrice ?? basePrice`) and grand total in the UI      | Frontend     |
-| 37  | PROP-005-T2 | `ProposalLinesTable` — line list with inline override input and remove button | Frontend     |
-| 38  | PROP-ALL-T2 | Integration tests for line item management + snapshot invariant               | Test         |
+| #   | ID          | Description                                                                   | Type         | Status |
+| --- | ----------- | ----------------------------------------------------------------------------- | ------------ | ------ |
+| 31  | PROP-003-T1 | Define `ProposalLineDTO`, `AddLineDTO`, `UpdateLineDTO` in `@repo/types`      | Shared Types | Done   |
+| 32  | PROP-003-T2 | `POST /proposals/:id/lines` — snapshot copy from rate card (ADR-005)          | Backend      |        |
+| 33  | PROP-004-T1 | `PATCH /proposals/:proposalId/lines/:lineId` — set or clear override price    | Backend      |        |
+| 34  | PROP-005-T1 | `DELETE /proposals/:proposalId/lines/:lineId` — remove a line item            | Backend      |        |
+| 35  | PROP-003-T3 | `AddLineForm` — active service item selector from the rate card               | Frontend     |        |
+| 36  | PROP-004-T2 | Effective price (`overridePrice ?? basePrice`) and grand total in the UI      | Frontend     |        |
+| 37  | PROP-005-T2 | `ProposalLinesTable` — line list with inline override input and remove button | Frontend     |        |
+| 38  | PROP-ALL-T2 | Integration tests for line item management + snapshot invariant               | Test         |        |
 
 ---
 

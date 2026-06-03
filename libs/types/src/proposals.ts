@@ -34,3 +34,30 @@ export interface UpdateProposalDTO {
   date?: string;
   description?: string | null;
 }
+
+// ─── Proposal Line DTOs ───────────────────────────────────────────────────────
+
+/**
+ * Represents a single line item within a proposal as returned by the API.
+ * basePrice and overridePrice are strings to avoid floating-point precision loss.
+ */
+export interface ProposalLineDTO {
+  id: string;
+  proposalId: string;
+  serviceItemId: string | null;
+  name: string;
+  basePrice: string;
+  overridePrice: string | null;
+  quantity: number;
+}
+
+/** Payload for adding a new line item to a proposal (snapshot from rate card). */
+export interface AddLineDTO {
+  serviceItemId: string;
+  quantity: number;
+}
+
+/** Payload for patching an existing line item — sets or clears the override price. */
+export interface UpdateLineDTO {
+  overridePrice: number | null;
+}
