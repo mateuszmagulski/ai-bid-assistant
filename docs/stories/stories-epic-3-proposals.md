@@ -75,15 +75,15 @@
 **As a** user, **I want to** select a service from my rate card and add it as a line item to a proposal, **so that** I can build a quote quickly from predefined services without manually entering names and prices.
 
 #### Acceptance Criteria
-- [ ] `POST /proposals/:id/lines` with `{ serviceItemId, quantity }` returns HTTP 201 with the new `ProposalLine` including the snapshot `name`, `basePrice`, and `null` `overridePrice`.
-- [ ] Unauthenticated request to `POST /proposals/:id/lines` returns 401.
-- [ ] Request with a malformed payload (e.g., missing `serviceItemId`, non-integer `quantity`, `quantity < 1`) returns 400 with a descriptive validation error message.
-- [ ] The `ProposalLine.name` in the database equals the `ServiceItem.name` at the time the line was added, not at any later time.
-- [ ] The `ProposalLine.basePrice` in the database equals the `ServiceItem.basePrice` at the time the line was added.
-- [ ] Modifying a service's base price in the rate card does not change the price shown on this proposal.
-- [ ] Adding a line from an inactive service item returns HTTP 400 (inactive services are not selectable).
-- [ ] Adding a line for a `serviceItemId` belonging to a different user returns HTTP 403.
-- [ ] The service selector in the UI shows only active services from the rate card.
+- [x] `POST /proposals/:id/lines` with `{ serviceItemId, quantity }` returns HTTP 201 with the new `ProposalLine` including the snapshot `name`, `basePrice`, and `null` `overridePrice`.
+- [x] Unauthenticated request to `POST /proposals/:id/lines` returns 401.
+- [x] Request with a malformed payload (e.g., missing `serviceItemId`, non-integer `quantity`, `quantity < 1`) returns 400 with a descriptive validation error message.
+- [x] The `ProposalLine.name` in the database equals the `ServiceItem.name` at the time the line was added, not at any later time.
+- [x] The `ProposalLine.basePrice` in the database equals the `ServiceItem.basePrice` at the time the line was added.
+- [x] Modifying a service's base price in the rate card does not change the price shown on this proposal.
+- [x] Adding a line from an inactive service item returns HTTP 400 (inactive services are not selectable).
+- [x] Adding a line for a `serviceItemId` belonging to a different user returns HTTP 403.
+- [x] The service selector in the UI shows only active services from the rate card.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), the route handler must read `ServiceItem.name` and `ServiceItem.basePrice` at the moment of insertion and write them as plain columns on the new `ProposalLine` row. This is the critical invariant that prevents rate card changes from affecting existing proposals.
