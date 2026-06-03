@@ -1,5 +1,6 @@
 import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
+import { Prisma } from '@prisma/client';
 import type { ProposalDTO, ProposalLineDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
 import { db } from '../db.js';
@@ -102,6 +103,24 @@ const addLineBodySchema = {
   properties: {
     serviceItemId: { type: 'string' },
     quantity: { type: 'integer', minimum: 1 },
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
+// JSON Schema — PATCH /proposals/:proposalId/lines/:lineId request body
+// Per PROP-004-T1: overridePrice must be a non-negative number or null.
+// ---------------------------------------------------------------------------
+const updateLineBodySchema = {
+  type: 'object',
+  required: ['overridePrice'],
+  additionalProperties: false,
+  properties: {
+    overridePrice: {
+      anyOf: [
+        { type: 'number', minimum: 0 },
+        { type: 'null' },
+      ],
+    },
   },
 } as const;
 
@@ -394,6 +413,59 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(201).send(toLineDTO(line));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // PATCH /proposals/:proposalId/lines/:lineId — set or clear override price
+  // Per PROP-004-T1: overridePrice must be a non-negative number or null.
+  // Returns 404 if proposal/line not found, 403 for ownership mismatches.
+  // -------------------------------------------------------------------------
+  fastify.patch<{
+    Params: { proposalId: string; lineId: string };
+    Body: { overridePrice: number | null };
+  }>(
+    '/proposals/:proposalId/lines/:lineId',
+    {
+      schema: {
+        body: updateLineBodySchema,
+        response: {
+          200: proposalLineSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { proposalId, lineId } = request.params;
+      const { overridePrice } = request.body;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      // Verify proposal exists and belongs to the requesting user
+      const proposal = await db.proposal.findUnique({ where: { id: proposalId } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Proposal not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // Verify the line exists and belongs to this proposal
+      const existingLine = await db.proposalLine.findUnique({ where: { id: lineId } });
+
+      if (!existingLine || existingLine.proposalId !== proposalId) {
+        return reply.status(404).send({ error: 'Line not found' });
+      }
+
+      const updatedLine = await db.proposalLine.update({
+        where: { id: lineId },
+        data: {
+          overridePrice: overridePrice !== null ? new Prisma.Decimal(overridePrice) : null,
+        },
+      });
+
+      return reply.status(200).send(toLineDTO(updatedLine));
     },
   );
 });

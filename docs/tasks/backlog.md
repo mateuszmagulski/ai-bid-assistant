@@ -83,7 +83,7 @@ No task requires anything that appears later in the list.
 | --- | ----------- | ----------------------------------------------------------------------------- | ------------ | ------ |
 | 31  | PROP-003-T1 | Define `ProposalLineDTO`, `AddLineDTO`, `UpdateLineDTO` in `@repo/types`      | Shared Types | Done   |
 | 32  | PROP-003-T2 | `POST /proposals/:id/lines` — snapshot copy from rate card (ADR-005)          | Backend      | Done   |
-| 33  | PROP-004-T1 | `PATCH /proposals/:proposalId/lines/:lineId` — set or clear override price    | Backend      |        |
+| 33  | PROP-004-T1 | `PATCH /proposals/:proposalId/lines/:lineId` — set or clear override price    | Backend      | Done   |
 | 34  | PROP-005-T1 | `DELETE /proposals/:proposalId/lines/:lineId` — remove a line item            | Backend      |        |
 | 35  | PROP-003-T3 | `AddLineForm` — active service item selector from the rate card               | Frontend     |        |
 | 36  | PROP-004-T2 | Effective price (`overridePrice ?? basePrice`) and grand total in the UI      | Frontend     |        |
