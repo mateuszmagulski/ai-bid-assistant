@@ -1,4 +1,10 @@
-import type { CreateProposalDTO, ProposalDTO, UpdateProposalDTO } from '@repo/types';
+import type {
+  AddLineDTO,
+  CreateProposalDTO,
+  ProposalDTO,
+  ProposalLineDTO,
+  UpdateProposalDTO,
+} from '@repo/types';
 import { API_BASE_URL, ApiError } from './api-client';
 
 function authHeaders(token: string): HeadersInit {
@@ -52,4 +58,22 @@ export async function updateProposal(
   });
   await assertOk(response);
   return response.json() as Promise<ProposalDTO>;
+}
+
+/**
+ * Add a new line item to a proposal (snapshot copy from the rate card).
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ */
+export async function addLine(
+  proposalId: string,
+  data: AddLineDTO,
+  token: string,
+): Promise<ProposalLineDTO> {
+  const response = await fetch(`${API_BASE_URL}/proposals/${proposalId}/lines`, {
+    method: 'POST',
+    headers: authHeaders(token),
+    body: JSON.stringify(data),
+  });
+  await assertOk(response);
+  return response.json() as Promise<ProposalLineDTO>;
 }
