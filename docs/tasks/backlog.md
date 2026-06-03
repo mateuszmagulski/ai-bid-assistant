@@ -1,6 +1,6 @@
 # Backlog — AI Bid Assistant
 
-**Total tasks:** 62
+**Total tasks:** 63
 **Updated:** 2026-06-02
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
@@ -71,6 +71,7 @@ No task requires anything that appears later in the list.
 | 27  | PROP-001-T2 | `POST /proposals` — create a proposal with status `DRAFT`                                         | Backend      | Done   |
 | 28  | PROP-002-T1 | `GET /proposals/:id` and `PATCH /proposals/:id` — read and edit proposal header                   | Backend      | Done   |
 | 29  | PROP-001-T3 | `/proposals/new` page — new proposal form                                                         | Frontend     | Done   |
+| 29a | INFRA-008-T1 | App shell: sidebar navigation + dashboard redesign                                               | Frontend     |        |
 | 30  | PROP-002-T2 | `/proposals/[id]/edit` page with `ProposalEditForm` (header fields)                               | Frontend     |        |
 | 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT)         | Backend      |        |
 
