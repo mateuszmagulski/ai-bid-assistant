@@ -121,8 +121,8 @@ No task requires anything that appears later in the list.
 | 46  | HIST-001-T1 | Define `ProposalSummaryDTO` (id, clientName, date, status, total) in `@repo/types` | Shared Types | Done   |
 | 47  | HIST-001-T2 | `GET /proposals` — list with computed totals, sorted by date descending            | Backend      | Done   |
 | 48  | HIST-002-T1 | `listProposals()` in `proposals-api.ts` (+ delete and duplicate stubs)             | Frontend     | Done   |
-| 49  | HIST-002-T2 | `/proposals` page — server component with history list and empty state             | Frontend     |        |
-| 50  | HIST-002-T3 | `ProposalHistoryTable` — columns, status colour badges, action placeholders        | Frontend     |        |
+| 49  | HIST-002-T2 | `/proposals` page — server component with history list and empty state             | Frontend     | Done   |
+| 50  | HIST-002-T3 | `ProposalHistoryTable` — columns, status colour badges, action placeholders        | Frontend     | Done   |
 | 51  | HIST-001-T3 | Integration tests for `GET /proposals` (ordering, total, user isolation)           | Test         |        |
 
 ---

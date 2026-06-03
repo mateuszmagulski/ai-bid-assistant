@@ -46,15 +46,15 @@
 **As a** user, **I want to** see a list of all my proposals on a dedicated history page showing client name, date, total value, and status, **so that** I have a quick overview of all engagements without having to open each proposal individually.
 
 #### Acceptance Criteria
-- [ ] The `/proposals` page is accessible only to authenticated users; unauthenticated access redirects to the Clerk sign-in page.
-- [ ] The page displays a table or list of all proposals with columns: client name, date (formatted as a human-readable date), total value (formatted as a currency amount), and status.
-- [ ] Proposals are displayed in descending date order (most recent first), matching the order returned by the API.
-- [ ] If the user has no proposals, a clear empty-state message is shown (e.g., "No proposals yet — create your first one").
-- [ ] Each row includes a link or button to open the full proposal detail/edit page.
-- [ ] Each row includes a "Duplicate" action that triggers the duplicate-proposal flow (PROP-009).
-- [ ] Each row includes a "Delete" action that triggers the delete-proposal flow with a confirmation prompt (PROP-008).
-- [ ] The status value is displayed with a visual indicator (e.g., a badge with a distinct colour per status: Draft, Sent, Accepted, Rejected).
-- [ ] The page loads the proposal list server-side (React Server Component) to avoid a loading flash on first render.
+- [x] The `/proposals` page is accessible only to authenticated users; unauthenticated access redirects to the Clerk sign-in page.
+- [x] The page displays a table or list of all proposals with columns: client name, date (formatted as a human-readable date), total value (formatted as a currency amount), and status.
+- [x] Proposals are displayed in descending date order (most recent first), matching the order returned by the API.
+- [x] If the user has no proposals, a clear empty-state message is shown (e.g., "No proposals yet — create your first one").
+- [x] Each row includes a link or button to open the full proposal detail/edit page.
+- [x] Each row includes a "Duplicate" action that triggers the duplicate-proposal flow (PROP-009).
+- [x] Each row includes a "Delete" action that triggers the delete-proposal flow with a confirmation prompt (PROP-008).
+- [x] The status value is displayed with a visual indicator (e.g., a badge with a distinct colour per status: Draft, Sent, Accepted, Rejected).
+- [x] The page loads the proposal list server-side (React Server Component) to avoid a loading flash on first render.
 
 #### Technical Notes
 - Per ADR-001 (Nx), the page lives in `apps/web` at `app/(protected)/proposals/page.tsx` under the protected route group.

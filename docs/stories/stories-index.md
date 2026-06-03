@@ -77,7 +77,7 @@ INFRA (prerequisite for everything)
 | Story ID  | Title                          | Story Points | Depends On                          | Status |
 |-----------|--------------------------------|--------------|-------------------------------------|--------|
 | HIST-001  | Proposal history API endpoint  | 2            | INFRA-003, INFRA-004, PROP-001      | In Progress |
-| HIST-002  | Proposal history UI page       | 3            | HIST-001, PROP-008, PROP-009        | In Progress |
+| HIST-002  | Proposal history UI page       | 3            | HIST-001, PROP-008, PROP-009        | Done        |
 
 **Epic subtotal: 5 points / 2 stories**
 
@@ -92,8 +92,8 @@ INFRA (prerequisite for everything)
 | Proposals      | 9       | 22     |
 | History        | 2       | 5      |
 | **Total**      | **22**  | **53** |
-| **Done**       | **16**  | **36** |
-| **Remaining**  | **6**   | **17** |
+| **Done**       | **17**  | **39** |
+| **Remaining**  | **5**   | **14** |
 
 ---
 
