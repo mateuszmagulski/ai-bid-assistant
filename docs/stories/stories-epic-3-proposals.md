@@ -47,14 +47,14 @@
 **As a** user, **I want to** view and edit the client name, date, and description of an existing proposal, **so that** I can correct mistakes in the header before sending the proposal to the client.
 
 #### Acceptance Criteria
-- [ ] `GET /proposals/:id` returns HTTP 200 with the full `Proposal` object (header fields only, no lines) for a proposal that belongs to the authenticated user.
-- [ ] Unauthenticated request to `GET /proposals/:id` returns 401.
-- [ ] Request for a proposal that does not belong to the authenticated user returns HTTP 403.
-- [ ] Request for a non-existent proposal returns HTTP 404.
-- [ ] `PATCH /proposals/:id` with a valid partial payload returns HTTP 200 with the updated `Proposal`.
-- [ ] Request with a malformed payload for `PATCH /proposals/:id` returns 400 with a descriptive validation error message.
-- [ ] Edited values are reflected immediately in the UI without a full page reload.
-- [ ] Data is still present after a full page reload.
+- [x] `GET /proposals/:id` returns HTTP 200 with the full `Proposal` object (header fields only, no lines) for a proposal that belongs to the authenticated user.
+- [x] Unauthenticated request to `GET /proposals/:id` returns 401.
+- [x] Request for a proposal that does not belong to the authenticated user returns HTTP 403.
+- [x] Request for a non-existent proposal returns HTTP 404.
+- [x] `PATCH /proposals/:id` with a valid partial payload returns HTTP 200 with the updated `Proposal`.
+- [x] Request with a malformed payload for `PATCH /proposals/:id` returns 400 with a descriptive validation error message.
+- [x] Edited values are reflected immediately in the UI without a full page reload.
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), both `GET /proposals/:id` and `PATCH /proposals/:id` must verify that the authenticated user owns the proposal before returning or modifying data.
