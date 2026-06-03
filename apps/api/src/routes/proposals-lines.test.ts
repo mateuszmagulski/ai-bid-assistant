@@ -166,6 +166,9 @@ async function buildApp() {
         strict: true,
         allErrors: true,
         removeAdditional: false,
+        // Match production config: disable type coercion so JSON null is never
+        // coerced to 0 for numeric fields — critical for the override-clear path.
+        coerceTypes: false,
       },
     },
   });

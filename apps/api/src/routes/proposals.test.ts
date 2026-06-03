@@ -86,7 +86,7 @@ function makeProposal(overrides: Partial<{
 // ---------------------------------------------------------------------------
 async function buildApp() {
   // Mirror the production AJV options from main.ts so that schema validation
-  // behaviour (especially removeAdditional: false) is identical in tests.
+  // behaviour (especially removeAdditional: false and coerceTypes: false) is identical in tests.
   const app = Fastify({
     logger: false,
     ajv: {
@@ -94,6 +94,7 @@ async function buildApp() {
         strict: true,
         allErrors: true,
         removeAdditional: false,
+        coerceTypes: false,
       },
     },
   });

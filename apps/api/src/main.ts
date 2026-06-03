@@ -21,6 +21,10 @@ const fastify = Fastify({
       // rather than silently stripping them. This enforces additionalProperties: false
       // as a hard validation error (400) instead of a silent coercion.
       removeAdditional: false,
+      // Disable type coercion so that JSON null is never coerced to 0, false, or "".
+      // Without this, AJV converts null → 0 for numeric fields with anyOf: [{type:'number'},{type:'null'}],
+      // which breaks the PATCH /proposals/:proposalId/lines/:lineId override-clear behaviour.
+      coerceTypes: false,
     },
   },
 });
