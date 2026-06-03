@@ -63,7 +63,7 @@ INFRA (prerequisite for everything)
 | PROP-004  | Override price on a proposal line item             | 2            | PROP-003                                  | Done        |
 | PROP-005  | Remove a line item from a proposal                 | 1            | PROP-003                                  | Done        |
 | PROP-006  | Live proposal preview                              | 3            | PROP-001, PROP-003, PROP-004              | Done        |
-| PROP-007  | Export proposal to PDF                             | 5            | INFRA-005, PROP-006                       | —      |
+| PROP-007  | Export proposal to PDF                             | 5            | INFRA-005, PROP-006                       | In Progress |
 | PROP-008  | Delete a proposal                                  | 1            | PROP-001                                  | —      |
 | PROP-009  | Duplicate an existing proposal                     | 3            | PROP-001, PROP-003                        | —      |
 

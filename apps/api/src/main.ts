@@ -5,6 +5,7 @@ import clerkAuthPlugin from './plugins/clerk-auth.js';
 import rateCardPlugin from './routes/rate-card.js';
 import proposalsPlugin from './routes/proposals.js';
 import { db } from './db.js';
+import { closeBrowser } from './lib/browser.js';
 
 // --- Environment validation --------------------------------------------------
 const REQUIRED_ENV_VARS = ['DATABASE_URL', 'CLERK_SECRET_KEY'] as const;
@@ -64,10 +65,12 @@ fastify.register(rateCardPlugin);
 fastify.register(proposalsPlugin);
 
 // --- Graceful shutdown ------------------------------------------------------
-// Disconnect the Prisma connection pool when the server closes so that the
-// process can exit cleanly on SIGTERM (e.g. Railway graceful shutdown).
+// Disconnect the Prisma connection pool and close the Puppeteer browser when
+// the server closes so that the process can exit cleanly on SIGTERM
+// (e.g. Railway graceful shutdown).
 fastify.addHook('onClose', async () => {
   await db.$disconnect();
+  await closeBrowser();
 });
 
 // --- Start ------------------------------------------------------------------

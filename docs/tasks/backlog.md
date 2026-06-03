@@ -107,7 +107,7 @@ No task requires anything that appears later in the list.
 
 | #   | ID          | Description                                                                | Type     |
 | --- | ----------- | -------------------------------------------------------------------------- | -------- |
-| 42  | PROP-007-T1 | Puppeteer browser pool singleton in `apps/api/src/lib/browser.ts`          | Backend  |
+| 42  | PROP-007-T1 | Puppeteer browser pool singleton in `apps/api/src/lib/browser.ts`          | Backend  | Done   |
 | 43  | PROP-007-T2 | `POST /proposals/:id/export` — PDF generation via Puppeteer (target < 5 s) | Backend  |
 | 44  | PROP-007-T3 | `ExportPdfButton` — file download with progress spinner                    | Frontend |
 | 45  | PROP-007-T4 | Integration test for PDF export (real Chromium, 15 s timeout)              | Test     |

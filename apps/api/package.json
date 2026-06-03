@@ -120,7 +120,8 @@
     "@repo/types": "*",
     "fastify": "~5.2.1",
     "fastify-plugin": "~5.0.1",
-    "pg": "^8.21.0"
+    "pg": "^8.21.0",
+    "puppeteer": "^24.0.0"
   },
   "devDependencies": {
     "@jest/globals": "^30.0.0",
