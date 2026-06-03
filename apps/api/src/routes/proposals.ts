@@ -176,6 +176,7 @@ function toDTO(proposal: {
  * PROP-002-T1: GET /proposals/:id — read a proposal header.
  * PROP-002-T1: PATCH /proposals/:id — edit a proposal header (DRAFT only).
  * PROP-002-T3: PATCH /proposals/:id/status — change status in either direction.
+ * PROP-004-T2: GET /proposals/:id/lines — list all line items for a proposal.
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -343,6 +344,50 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(200).send(toDTO(updated));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // GET /proposals/:id/lines — list all line items for a proposal
+  // Per PROP-004-T2: returns the full list so the edit page can display
+  // effective prices and a grand total on load.
+  // Returns 404 if proposal not found, 403 if not the owner.
+  // -------------------------------------------------------------------------
+  fastify.get<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id/lines',
+    {
+      schema: {
+        response: {
+          200: {
+            type: 'array',
+            items: proposalLineSchema,
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const proposal = await db.proposal.findUnique({ where: { id } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Proposal not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      const lines = await db.proposalLine.findMany({
+        where: { proposalId: id },
+        orderBy: { id: 'asc' },
+      });
+
+      return reply.status(200).send(lines.map(toLineDTO));
     },
   );
 

@@ -3,6 +3,7 @@ import type {
   CreateProposalDTO,
   ProposalDTO,
   ProposalLineDTO,
+  UpdateLineDTO,
   UpdateProposalDTO,
 } from '@repo/types';
 import { API_BASE_URL, ApiError } from './api-client';
@@ -58,6 +59,29 @@ export async function updateProposal(
   });
   await assertOk(response);
   return response.json() as Promise<ProposalDTO>;
+}
+
+/**
+ * Set or clear the override price on an existing proposal line.
+ * Pass `overridePrice: null` to revert to the snapshot base price.
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ */
+export async function updateLineOverride(
+  proposalId: string,
+  lineId: string,
+  data: UpdateLineDTO,
+  token: string,
+): Promise<ProposalLineDTO> {
+  const response = await fetch(
+    `${API_BASE_URL}/proposals/${proposalId}/lines/${lineId}`,
+    {
+      method: 'PATCH',
+      headers: authHeaders(token),
+      body: JSON.stringify(data),
+    },
+  );
+  await assertOk(response);
+  return response.json() as Promise<ProposalLineDTO>;
 }
 
 /**
