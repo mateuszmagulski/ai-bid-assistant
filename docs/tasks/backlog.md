@@ -116,14 +116,14 @@ No task requires anything that appears later in the list.
 
 ## Phase 9 — Proposal History
 
-| #   | ID          | Description                                                                        | Type         |
-| --- | ----------- | ---------------------------------------------------------------------------------- | ------------ |
-| 46  | HIST-001-T1 | Define `ProposalSummaryDTO` (id, clientName, date, status, total) in `@repo/types` | Shared Types | Done |
-| 47  | HIST-001-T2 | `GET /proposals` — list with computed totals, sorted by date descending            | Backend      |
-| 48  | HIST-002-T1 | `listProposals()` in `proposals-api.ts` (+ delete and duplicate stubs)             | Frontend     |
-| 49  | HIST-002-T2 | `/proposals` page — server component with history list and empty state             | Frontend     |
-| 50  | HIST-002-T3 | `ProposalHistoryTable` — columns, status colour badges, action placeholders        | Frontend     |
-| 51  | HIST-001-T3 | Integration tests for `GET /proposals` (ordering, total, user isolation)           | Test         |
+| #   | ID          | Description                                                                        | Type         | Status |
+| --- | ----------- | ---------------------------------------------------------------------------------- | ------------ | ------ |
+| 46  | HIST-001-T1 | Define `ProposalSummaryDTO` (id, clientName, date, status, total) in `@repo/types` | Shared Types | Done   |
+| 47  | HIST-001-T2 | `GET /proposals` — list with computed totals, sorted by date descending            | Backend      |        |
+| 48  | HIST-002-T1 | `listProposals()` in `proposals-api.ts` (+ delete and duplicate stubs)             | Frontend     | Done   |
+| 49  | HIST-002-T2 | `/proposals` page — server component with history list and empty state             | Frontend     |        |
+| 50  | HIST-002-T3 | `ProposalHistoryTable` — columns, status colour badges, action placeholders        | Frontend     |        |
+| 51  | HIST-001-T3 | Integration tests for `GET /proposals` (ordering, total, user isolation)           | Test         |        |
 
 ---
 
