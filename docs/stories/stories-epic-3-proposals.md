@@ -134,10 +134,10 @@
 **As a** user, **I want to** remove a service line from a proposal I am editing, **so that** I can correct mistakes or remove services that are not relevant to this engagement.
 
 #### Acceptance Criteria
-- [ ] `DELETE /proposals/:proposalId/lines/:lineId` returns HTTP 200 (or 204) and removes the `ProposalLine` from the database.
-- [ ] Unauthenticated request to `DELETE /proposals/:proposalId/lines/:lineId` returns 401.
-- [ ] A request to delete a line belonging to a proposal owned by a different user returns HTTP 403.
-- [ ] A request to delete a non-existent line returns HTTP 404.
+- [x] `DELETE /proposals/:proposalId/lines/:lineId` returns HTTP 200 (or 204) and removes the `ProposalLine` from the database.
+- [x] Unauthenticated request to `DELETE /proposals/:proposalId/lines/:lineId` returns 401.
+- [x] A request to delete a line belonging to a proposal owned by a different user returns HTTP 403.
+- [x] A request to delete a non-existent line returns HTTP 404.
 - [ ] After deletion the line disappears from the proposal in the UI without a full page reload.
 - [ ] The proposal total recalculates correctly after the line is removed.
 

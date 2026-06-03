@@ -468,4 +468,57 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       return reply.status(200).send(toLineDTO(updatedLine));
     },
   );
+
+  // -------------------------------------------------------------------------
+  // DELETE /proposals/:proposalId/lines/:lineId — remove a line item
+  // Per PROP-005-T1 / ADR-005: hard delete, no soft-delete needed.
+  // Returns 200 with { id } of the deleted line, 404 if not found,
+  // 403 for ownership mismatches.
+  // -------------------------------------------------------------------------
+  fastify.delete<{
+    Params: { proposalId: string; lineId: string };
+  }>(
+    '/proposals/:proposalId/lines/:lineId',
+    {
+      schema: {
+        response: {
+          200: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['id'],
+            properties: {
+              id: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const { proposalId, lineId } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      // Verify proposal exists and belongs to the requesting user
+      const proposal = await db.proposal.findUnique({ where: { id: proposalId } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Proposal not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // Verify the line exists and belongs to this proposal
+      const existingLine = await db.proposalLine.findUnique({ where: { id: lineId } });
+
+      if (!existingLine || existingLine.proposalId !== proposalId) {
+        return reply.status(404).send({ error: 'Line not found' });
+      }
+
+      await db.proposalLine.delete({ where: { id: lineId } });
+
+      return reply.status(200).send({ id: lineId });
+    },
+  );
 });
