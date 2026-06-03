@@ -101,3 +101,22 @@ export async function addLine(
   await assertOk(response);
   return response.json() as Promise<ProposalLineDTO>;
 }
+
+/**
+ * Remove a line item from a proposal.
+ * Must be called from a Client Component using a Clerk token from `useAuth().getToken()`.
+ */
+export async function removeLineItem(
+  proposalId: string,
+  lineId: string,
+  token: string,
+): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/proposals/${proposalId}/lines/${lineId}`,
+    {
+      method: 'DELETE',
+      headers: authHeaders(token),
+    },
+  );
+  await assertOk(response);
+}
