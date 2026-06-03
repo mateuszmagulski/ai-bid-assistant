@@ -1,6 +1,6 @@
 # Backlog — AI Bid Assistant
 
-**Total tasks:** 61
+**Total tasks:** 62
 **Updated:** 2026-06-02
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
@@ -17,6 +17,14 @@ No task requires anything that appears later in the list.
 | 2 | INFRA-001-T2 | Create shared `libs/types` package importable as `@repo/types` | Shared Types | Done |
 | 3 | INFRA-001-T3 | Add `.env.example` files for `apps/api` and `apps/web` | Infra | Done |
 | 4 | INFRA-001-T4 | Write root `README.md` | Docs | Done |
+
+---
+
+## Phase 1b — Developer Tooling
+
+| # | ID | Description | Type | Status |
+|---|-----|-------------|------|--------|
+| 1b | INFRA-007-T1 | Configure Figma MCP server in Claude Code for design workflow | Infra | |
 
 ---
 
