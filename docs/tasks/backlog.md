@@ -89,7 +89,7 @@ No task requires anything that appears later in the list.
 | 35  | PROP-003-T3 | `AddLineForm` — active service item selector from the rate card               | Frontend     | Done   |
 | 36  | PROP-004-T2 | Effective price (`overridePrice ?? basePrice`) and grand total in the UI      | Frontend     | Done   |
 | 37  | PROP-005-T2 | `ProposalLinesTable` — line list with inline override input and remove button | Frontend     | Done   |
-| 38  | PROP-ALL-T2 | Integration tests for line item management + snapshot invariant               | Test         |        |
+| 38  | PROP-ALL-T2 | Integration tests for line item management + snapshot invariant               | Test         | Done   |
 
 ---
 
