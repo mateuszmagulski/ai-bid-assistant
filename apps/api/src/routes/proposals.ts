@@ -1,7 +1,7 @@
 import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
 import { Prisma } from '@prisma/client';
-import type { ProposalDTO, ProposalLineDTO, ProposalWithLinesDTO } from '@repo/types';
+import type { ProposalDTO, ProposalLineDTO, ProposalSummaryDTO, ProposalWithLinesDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
 import { db } from '../db.js';
 import { getBrowser } from '../lib/browser.js';
@@ -194,9 +194,31 @@ const proposalWithLinesSchema = {
   },
 } as const;
 
+// ---------------------------------------------------------------------------
+// JSON Schema — ProposalSummaryDTO (used for GET /proposals response)
+// additionalProperties: false ensures userId and other internal fields are
+// never leaked. total is always a string (fixed-point decimal).
+// ---------------------------------------------------------------------------
+const proposalSummarySchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['id', 'clientName', 'date', 'status', 'total'],
+  properties: {
+    id: { type: 'string' },
+    clientName: { type: 'string' },
+    date: { type: 'string' },
+    status: {
+      type: 'string',
+      enum: ['DRAFT', 'SENT', 'ACCEPTED', 'REJECTED', 'EXPIRED'],
+    },
+    total: { type: 'string' },
+  },
+} as const;
+
 /**
  * Proposals routes plugin.
  *
+ * HIST-001-T2: GET /proposals — list proposals with computed totals, sorted by date desc.
  * PROP-001-T2: POST /proposals — create a proposal with status DRAFT.
  * PROP-002-T1: GET /proposals/:id — read a proposal header.
  * PROP-002-T1: PATCH /proposals/:id — edit a proposal header (DRAFT only).
@@ -238,6 +260,60 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(201).send(toDTO(proposal));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // GET /proposals — list all proposals for the authenticated user
+  // Per HIST-001-T2: proposals are sorted by date descending; total is computed
+  // per proposal as the sum of (overridePrice ?? basePrice) * quantity across
+  // all lines. Returns an empty array when the user has no proposals.
+  // Unauthenticated requests return 401 (handled by the Clerk JWT plugin).
+  // -------------------------------------------------------------------------
+  fastify.get(
+    '/proposals',
+    {
+      schema: {
+        response: {
+          200: {
+            type: 'array',
+            items: proposalSummarySchema,
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const proposals = await db.proposal.findMany({
+        where: { userId: user.id },
+        include: {
+          lines: {
+            select: { basePrice: true, overridePrice: true, quantity: true },
+          },
+        },
+        orderBy: { date: 'desc' },
+      });
+
+      const result: ProposalSummaryDTO[] = proposals.map((proposal) => {
+        const total = proposal.lines
+          .reduce(
+            (acc, l) =>
+              acc + (l.overridePrice ?? l.basePrice).toNumber() * l.quantity,
+            0,
+          )
+          .toFixed(2);
+
+        return {
+          id: proposal.id,
+          clientName: proposal.clientName,
+          date: proposal.date.toISOString(),
+          status: proposal.status as ProposalSummaryDTO['status'],
+          total,
+        };
+      });
+
+      return reply.status(200).send(result);
     },
   );
 
