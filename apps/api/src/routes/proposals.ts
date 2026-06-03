@@ -1,7 +1,7 @@
 import fp from 'fastify-plugin';
 import type { FastifyInstance } from 'fastify';
 import { Prisma } from '@prisma/client';
-import type { ProposalDTO, ProposalLineDTO } from '@repo/types';
+import type { ProposalDTO, ProposalLineDTO, ProposalWithLinesDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
 import { db } from '../db.js';
 
@@ -169,6 +169,29 @@ function toDTO(proposal: {
   };
 }
 
+// ---------------------------------------------------------------------------
+// JSON Schema — ProposalWithLinesDTO (used for GET /proposals/:id/full)
+// Extends proposalSchema with a lines array and a computed total string.
+// ---------------------------------------------------------------------------
+const proposalWithLinesSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['id', 'clientName', 'date', 'description', 'status', 'createdAt', 'lines', 'total'],
+  properties: {
+    id: { type: 'string' },
+    clientName: { type: 'string' },
+    date: { type: 'string' },
+    description: { type: ['string', 'null'] },
+    status: { type: 'string' },
+    createdAt: { type: 'string' },
+    lines: {
+      type: 'array',
+      items: proposalLineSchema,
+    },
+    total: { type: 'string' },
+  },
+} as const;
+
 /**
  * Proposals routes plugin.
  *
@@ -177,6 +200,7 @@ function toDTO(proposal: {
  * PROP-002-T1: PATCH /proposals/:id — edit a proposal header (DRAFT only).
  * PROP-002-T3: PATCH /proposals/:id/status — change status in either direction.
  * PROP-004-T2: GET /proposals/:id/lines — list all line items for a proposal.
+ * PROP-006-T1: GET /proposals/:id/full — proposal with lines and computed total.
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -388,6 +412,61 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       });
 
       return reply.status(200).send(lines.map(toLineDTO));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // GET /proposals/:id/full — full proposal view with lines and computed total
+  // Per PROP-006-T1: returns all ProposalDTO fields plus lines array and total.
+  // total = sum of (overridePrice ?? basePrice) * quantity across all lines.
+  // Returns 404 if proposal not found, 403 if not the owner.
+  // -------------------------------------------------------------------------
+  fastify.get<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id/full',
+    {
+      schema: {
+        response: {
+          200: proposalWithLinesSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const proposal = await db.proposal.findUnique({
+        where: { id },
+        include: { lines: { orderBy: { id: 'asc' } } },
+      });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      const total = proposal.lines
+        .reduce(
+          (sum, line) =>
+            sum.plus(
+              (line.overridePrice ?? line.basePrice).times(line.quantity),
+            ),
+          new Prisma.Decimal(0),
+        )
+        .toString();
+
+      const result: ProposalWithLinesDTO = {
+        ...toDTO(proposal),
+        lines: proposal.lines.map(toLineDTO),
+        total,
+      };
+
+      return reply.status(200).send(result);
     },
   );
 

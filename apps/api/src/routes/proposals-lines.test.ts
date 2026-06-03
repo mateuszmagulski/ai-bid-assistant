@@ -21,6 +21,7 @@
 
 import { describe, it, expect, beforeEach, jest } from '@jest/globals';
 import Fastify from 'fastify';
+import { Prisma } from '@prisma/client';
 
 // ---------------------------------------------------------------------------
 // Mock @clerk/backend before any imports that pull it in
@@ -400,6 +401,129 @@ describe('Proposal line item API routes — PROP-ALL-T2', () => {
 
     expect(response.statusCode).toBe(404);
     expect(mockDb.proposalLine.delete).not.toHaveBeenCalled();
+  });
+
+  // -------------------------------------------------------------------------
+  // Tests for GET /proposals/:id/full (PROP-006-T1)
+  // -------------------------------------------------------------------------
+
+  describe('GET /proposals/:id/full — PROP-006-T1', () => {
+    it('returns 200 with all ProposalDTO fields, a lines array, and a correct total', async () => {
+      // Two lines: one with overridePrice, one without
+      // line1: basePrice=150.00, overridePrice=120.00, quantity=2 → effective = 120.00 * 2 = 240.00
+      // line2: basePrice=50.00, overridePrice=null, quantity=3  → effective = 50.00 * 3  = 150.00
+      // total = 240.00 + 150.00 = 390.00
+      const line1 = makeLine({
+        id: 'line-001',
+        basePrice: new Prisma.Decimal('150.00'),
+        overridePrice: new Prisma.Decimal('120.00'),
+        quantity: 2,
+      });
+      const line2 = makeLine({
+        id: 'line-002',
+        basePrice: new Prisma.Decimal('50.00'),
+        overridePrice: null,
+        quantity: 3,
+      });
+
+      const proposalWithLines = {
+        ...makeProposal(),
+        lines: [line1, line2],
+      };
+
+      mockDb.proposal.findUnique.mockResolvedValue(proposalWithLines as never);
+
+      const response = await app.inject({
+        method: 'GET',
+        url: `/proposals/${PROPOSAL_ID}/full`,
+        headers: { authorization: 'Bearer valid-token' },
+      });
+
+      expect(response.statusCode).toBe(200);
+      const body = JSON.parse(response.body);
+
+      // Header fields present
+      expect(body.id).toBe(PROPOSAL_ID);
+      expect(body.clientName).toBe('Line Test Client');
+      expect(body.status).toBe('DRAFT');
+      // Internal userId must not be leaked
+      expect(body).not.toHaveProperty('userId');
+
+      // Lines array
+      expect(Array.isArray(body.lines)).toBe(true);
+      expect(body.lines).toHaveLength(2);
+      expect(body.lines[0]).toMatchObject({
+        id: 'line-001',
+        basePrice: '150',
+        overridePrice: '120',
+        quantity: 2,
+      });
+      expect(body.lines[1]).toMatchObject({
+        id: 'line-002',
+        basePrice: '50',
+        overridePrice: null,
+        quantity: 3,
+      });
+
+      // total = 120*2 + 50*3 = 240 + 150 = 390
+      expect(body.total).toBe('390');
+    });
+
+    it('GET /proposals/:id/full returns 404 when proposal does not exist', async () => {
+      mockDb.proposal.findUnique.mockResolvedValue(null as never);
+
+      const response = await app.inject({
+        method: 'GET',
+        url: `/proposals/nonexistent-id/full`,
+        headers: { authorization: 'Bearer valid-token' },
+      });
+
+      expect(response.statusCode).toBe(404);
+    });
+
+    it('GET /proposals/:id/full returns 403 when proposal belongs to a different user', async () => {
+      const proposalWithLines = {
+        ...makeProposal({ userId: 'cuid_other_user_999' }),
+        lines: [],
+      };
+      mockDb.proposal.findUnique.mockResolvedValue(proposalWithLines as never);
+
+      const response = await app.inject({
+        method: 'GET',
+        url: `/proposals/${PROPOSAL_ID}/full`,
+        headers: { authorization: 'Bearer valid-token' },
+      });
+
+      expect(response.statusCode).toBe(403);
+    });
+
+    it('GET /proposals/:id/full returns 401 without a token', async () => {
+      const response = await app.inject({
+        method: 'GET',
+        url: `/proposals/${PROPOSAL_ID}/full`,
+      });
+
+      expect(response.statusCode).toBe(401);
+    });
+
+    it('GET /proposals/:id/full returns a total of "0" for a proposal with no lines', async () => {
+      const proposalWithLines = {
+        ...makeProposal(),
+        lines: [],
+      };
+      mockDb.proposal.findUnique.mockResolvedValue(proposalWithLines as never);
+
+      const response = await app.inject({
+        method: 'GET',
+        url: `/proposals/${PROPOSAL_ID}/full`,
+        headers: { authorization: 'Bearer valid-token' },
+      });
+
+      expect(response.statusCode).toBe(200);
+      const body = JSON.parse(response.body);
+      expect(body.total).toBe('0');
+      expect(body.lines).toHaveLength(0);
+    });
   });
 
   // -------------------------------------------------------------------------

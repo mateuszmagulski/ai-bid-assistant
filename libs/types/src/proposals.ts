@@ -61,3 +61,16 @@ export interface AddLineDTO {
 export interface UpdateLineDTO {
   overridePrice: number | null;
 }
+
+// ─── Proposal with Lines ──────────────────────────────────────────────────────
+
+/**
+ * Full proposal view including all line items and computed grand total.
+ * Returned by GET /proposals/:id/full.
+ * total is the sum of (overridePrice ?? basePrice) * quantity across all lines,
+ * serialised as a string to avoid floating-point precision loss.
+ */
+export interface ProposalWithLinesDTO extends ProposalDTO {
+  lines: ProposalLineDTO[];
+  total: string;
+}
