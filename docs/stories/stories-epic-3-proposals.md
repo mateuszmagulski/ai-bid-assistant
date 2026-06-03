@@ -189,14 +189,14 @@
 **As a** user, **I want to** export a proposal as a PDF file that I can attach to an email and send directly to the client, **so that** I have a professional, ready-to-send document without any further editing.
 
 #### Acceptance Criteria
-- [ ] `POST /proposals/:id/export` returns HTTP 200 with `Content-Type: application/pdf` and the PDF as the response body.
-- [ ] Unauthenticated request to `POST /proposals/:id/export` returns 401.
-- [ ] A request to export a proposal belonging to a different user returns HTTP 403.
-- [ ] PDF generates in under 5 seconds for a proposal with up to 20 line items.
-- [ ] PDF contains all required sections: company details, client details, itemised service table, total, payment terms.
-- [ ] The PDF appearance matches the browser preview (same layout, same prices, same totals).
-- [ ] Clicking "Export PDF" in the UI downloads the file to the user's device with a meaningful filename (e.g., `proposal-<clientName>-<date>.pdf`).
-- [ ] Request with a malformed payload (if any request body is used) returns 400 with a descriptive validation error message.
+- [x] `POST /proposals/:id/export` returns HTTP 200 with `Content-Type: application/pdf` and the PDF as the response body.
+- [x] Unauthenticated request to `POST /proposals/:id/export` returns 401.
+- [x] A request to export a proposal belonging to a different user returns HTTP 403.
+- [x] PDF generates in under 5 seconds for a proposal with up to 20 line items.
+- [x] PDF contains all required sections: company details, client details, itemised service table, total, payment terms.
+- [x] The PDF appearance matches the browser preview (same layout, same prices, same totals).
+- [x] Clicking "Export PDF" in the UI downloads the file to the user's device with a meaningful filename (e.g., `proposal-<clientName>-<date>.pdf`).
+- [x] Request with a malformed payload (if any request body is used) returns 400 with a descriptive validation error message.
 
 #### Technical Notes
 - Per ADR-004 (Puppeteer), PDF generation runs inside the Fastify API service on Railway using `puppeteer` (or `puppeteer-core` with system Chromium). Launch Chromium with `--no-sandbox --disable-setuid-sandbox` flags for the Railway Linux container environment (set up in INFRA-005).
