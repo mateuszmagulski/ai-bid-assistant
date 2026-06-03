@@ -160,13 +160,13 @@
 **As a** user, **I want to** preview the fully rendered proposal (including client details, all service lines, totals, and payment terms) in the browser before exporting, **so that** I can catch errors such as a wrong client name or incorrect price before sending the document to the client.
 
 #### Acceptance Criteria
-- [ ] The proposal preview page at `/proposals/:id/preview` is accessible only to the owner of that proposal; other authenticated users receive a 403-equivalent error page.
-- [ ] The preview renders: company details, client name, proposal date, project description, an itemised service table (name, quantity, unit price, line total), grand total, and payment terms.
-- [ ] The grand total equals `SUM(COALESCE(overridePrice, basePrice) * quantity)` across all lines and matches the value returned by the API.
-- [ ] When a line's `overridePrice` is set, the preview shows the override price (not `basePrice`) for that line.
-- [ ] The preview uses the same HTML/CSS template that Puppeteer uses for PDF generation (shared template, single source of truth).
-- [ ] The preview updates within 2 seconds of any edit to the proposal header or a line item (no full page reload required — either polling or optimistic UI update is acceptable).
-- [ ] Payment terms text is displayed; if the stakeholder has not yet configured payment terms, a default placeholder is shown.
+- [x] The proposal preview page at `/proposals/:id/preview` is accessible only to the owner of that proposal; other authenticated users receive a 403-equivalent error page.
+- [x] The preview renders: company details, client name, proposal date, project description, an itemised service table (name, quantity, unit price, line total), grand total, and payment terms.
+- [x] The grand total equals `SUM(COALESCE(overridePrice, basePrice) * quantity)` across all lines and matches the value returned by the API.
+- [x] When a line's `overridePrice` is set, the preview shows the override price (not `basePrice`) for that line.
+- [x] The preview uses the same HTML/CSS template that Puppeteer uses for PDF generation (shared template, single source of truth).
+- [x] The preview updates within 2 seconds of any edit to the proposal header or a line item (no full page reload required — either polling or optimistic UI update is acceptable).
+- [x] Payment terms text is displayed; if the stakeholder has not yet configured payment terms, a default placeholder is shown.
 
 #### Technical Notes
 - Per ADR-004 (Puppeteer), the HTML/CSS template rendered in the browser preview must be identical to the one passed to `page.setContent()` in Puppeteer for PDF generation. This shared template lives in `apps/api` and is served as a rendered HTML fragment by `GET /proposals/:id/preview-html`, or alternatively the template is a React component in `apps/web` and the same component tree is serialised to HTML for Puppeteer. Either approach is acceptable; the key constraint is a single template, not two.
