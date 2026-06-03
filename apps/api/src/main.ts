@@ -39,11 +39,20 @@ if (missingVars.length > 0) {
 const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 
 // --- CORS -------------------------------------------------------------------
-const corsOrigin = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
+// In development allow any localhost port so the Next.js dev server can run
+// on whatever port it gets (3000, 3001, 3002, …). In production restrict to
+// the explicit CORS_ORIGIN env var.
+const corsOrigin =
+  process.env.NODE_ENV === 'production'
+    ? (process.env.CORS_ORIGIN ?? 'http://localhost:3000')
+    : /^https?:\/\/localhost(:\d+)?$/;
 
 // --- Plugins ----------------------------------------------------------------
 // CORS must be registered first so preflight responses are handled before auth
-fastify.register(cors, { origin: corsOrigin });
+fastify.register(cors, {
+  origin: corsOrigin,
+  methods: ['GET', 'HEAD', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+});
 // clerk-auth must be registered before any protected route plugins
 fastify.register(clerkAuthPlugin);
 fastify.register(healthPlugin);
