@@ -95,11 +95,11 @@ No task requires anything that appears later in the list.
 
 ## Phase 7 — Live Proposal Preview
 
-| #   | ID          | Description                                                                                   | Type     |
-| --- | ----------- | --------------------------------------------------------------------------------------------- | -------- |
-| 39  | PROP-006-T1 | `GET /proposals/:id/full` — proposal with lines and computed `total`                          | Backend  |
-| 40  | PROP-006-T2 | `ProposalTemplate` — portable HTML/CSS component (single source of truth for preview and PDF) | Frontend |
-| 41  | PROP-006-T3 | `/proposals/[id]/preview` page rendering `ProposalTemplate`                                   | Frontend |
+| #   | ID          | Description                                                                                   | Type     | Status |
+| --- | ----------- | --------------------------------------------------------------------------------------------- | -------- | ------ |
+| 39  | PROP-006-T1 | `GET /proposals/:id/full` — proposal with lines and computed `total`                          | Backend  | Done   |
+| 40  | PROP-006-T2 | `ProposalTemplate` — portable HTML/CSS component (single source of truth for preview and PDF) | Frontend |        |
+| 41  | PROP-006-T3 | `/proposals/[id]/preview` page rendering `ProposalTemplate`                                   | Frontend |        |
 
 ---
 
