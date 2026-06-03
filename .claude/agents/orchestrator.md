@@ -155,6 +155,10 @@ Update the **Grand Total** table to add "Done" and "Remaining" rows if not prese
 
 For each stories epic file that now has **all its stories** marked Done, change `**Status:** Draft` to `**Status:** Done`.
 
+### 5f — Update backlog.md Status column
+
+Read `{WORKTREE_PATH}/docs/tasks/backlog.md`. For every task ID that appears in `{WORKTREE_PATH}/docs/tasks/progress.md`, find the matching table row in `backlog.md` and set its Status column to `Done` if it isn't already. Read the file once, then apply all needed edits. This ensures the backlog reflects the completed state so it's correct when the user merges the branch.
+
 ---
 
 ## Step 6 — Report

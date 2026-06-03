@@ -185,14 +185,16 @@ Repeat this loop up to **3 times**. If the reviewer still returns `NEEDS_FIXES` 
 
 ## Step 8 — Mark the task done
 
-Append the completed task ID to `docs/tasks/progress.md` (create the file if it doesn't exist yet). Use this format:
+1. Append the completed task ID to `docs/tasks/progress.md` (create the file if it doesn't exist yet). Use this format:
 
-```
-INFRA-001-T1 — 2026-06-01
-INFRA-001-T2 — 2026-06-01
-```
+   ```
+   INFRA-001-T1 — 2026-06-01
+   INFRA-001-T2 — 2026-06-01
+   ```
 
-One entry per line: task ID, em dash, ISO date from `date +%Y-%m-%d`.
+   One entry per line: task ID, em dash, ISO date from `date +%Y-%m-%d`.
+
+2. Update `docs/tasks/backlog.md`: find the table row whose ID column matches the completed task ID and set its Status column to `Done`. Read the file first, then use a targeted Edit. If the row has an empty Status cell (`|        |` or `| |`), replace it with `| Done   |`.
 
 ---
 
