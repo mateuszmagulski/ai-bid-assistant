@@ -55,6 +55,24 @@ const updateProposalBodySchema = {
 } as const;
 
 // ---------------------------------------------------------------------------
+// JSON Schema — PATCH /proposals/:id/status request body
+// Per PROP-002-T3: only 'status' is allowed; all five statuses are valid.
+// No read-only guard — this is the only way to change status in either
+// direction, including reverting to DRAFT.
+// ---------------------------------------------------------------------------
+const updateProposalStatusBodySchema = {
+  type: 'object',
+  required: ['status'],
+  additionalProperties: false,
+  properties: {
+    status: {
+      type: 'string',
+      enum: ['DRAFT', 'SENT', 'ACCEPTED', 'REJECTED', 'EXPIRED'],
+    },
+  },
+} as const;
+
+// ---------------------------------------------------------------------------
 // Helper: serialise a Prisma Proposal row to ProposalDTO
 // ---------------------------------------------------------------------------
 function toDTO(proposal: {
@@ -81,6 +99,7 @@ function toDTO(proposal: {
  * PROP-001-T2: POST /proposals — create a proposal with status DRAFT.
  * PROP-002-T1: GET /proposals/:id — read a proposal header.
  * PROP-002-T1: PATCH /proposals/:id — edit a proposal header (DRAFT only).
+ * PROP-002-T3: PATCH /proposals/:id/status — change status in either direction.
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -201,6 +220,50 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
           ...(patch.date !== undefined && { date: new Date(patch.date) }),
           ...(patch.description !== undefined && { description: patch.description }),
         },
+      });
+
+      return reply.status(200).send(toDTO(updated));
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // PATCH /proposals/:id/status — change proposal status in either direction
+  // Per PROP-002-T3: no read-only guard; this is the only way to mutate
+  // status, including reverting a non-DRAFT proposal back to DRAFT.
+  // Returns 404 if not found, 403 if not the owner, 400 if status is invalid.
+  // -------------------------------------------------------------------------
+  fastify.patch<{
+    Params: { id: string };
+    Body: { status: 'DRAFT' | 'SENT' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED' };
+  }>(
+    '/proposals/:id/status',
+    {
+      schema: {
+        body: updateProposalStatusBodySchema,
+        response: {
+          200: proposalSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+      const { status } = request.body;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const existing = await db.proposal.findUnique({ where: { id } });
+
+      if (!existing) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (existing.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      const updated = await db.proposal.update({
+        where: { id },
+        data: { status },
       });
 
       return reply.status(200).send(toDTO(updated));

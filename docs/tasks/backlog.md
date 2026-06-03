@@ -73,7 +73,7 @@ No task requires anything that appears later in the list.
 | 29  | PROP-001-T3 | `/proposals/new` page — new proposal form                                                         | Frontend     | Done   |
 | 29a | INFRA-008-T1 | App shell: sidebar navigation + dashboard redesign                                               | Frontend     | Done   |
 | 30  | PROP-002-T2 | `/proposals/[id]/edit` page with `ProposalEditForm` (header fields)                               | Frontend     | Done   |
-| 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT)         | Backend      |        |
+| 30a | PROP-002-T3 | `PATCH /proposals/:id/status` — dedicated status change endpoint (allows revert to DRAFT)         | Backend      | Done   |
 
 ---
 
