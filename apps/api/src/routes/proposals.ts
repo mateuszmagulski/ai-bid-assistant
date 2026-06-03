@@ -4,6 +4,8 @@ import { Prisma } from '@prisma/client';
 import type { ProposalDTO, ProposalLineDTO, ProposalWithLinesDTO } from '@repo/types';
 import { getOrCreateUser } from '../lib/get-or-create-user.js';
 import { db } from '../db.js';
+import { getBrowser } from '../lib/browser.js';
+import { renderProposalHtml } from '../lib/proposal-html.js';
 
 // ---------------------------------------------------------------------------
 // JSON Schema — ProposalDTO (used for response serialisation)
@@ -201,6 +203,7 @@ const proposalWithLinesSchema = {
  * PROP-002-T3: PATCH /proposals/:id/status — change status in either direction.
  * PROP-004-T2: GET /proposals/:id/lines — list all line items for a proposal.
  * PROP-006-T1: GET /proposals/:id/full — proposal with lines and computed total.
+ * PROP-007-T2: POST /proposals/:id/export — generate a PDF via Puppeteer.
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -643,6 +646,97 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       await db.proposalLine.delete({ where: { id: lineId } });
 
       return reply.status(200).send({ id: lineId });
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // POST /proposals/:id/export — generate a PDF via Puppeteer
+  // Per PROP-007-T2: renders the proposal HTML, opens a Puppeteer page,
+  // generates a PDF, and streams it back as application/pdf.
+  // Returns 404 if proposal not found, 403 if not the owner.
+  // The browser singleton is reused across requests; only the page is closed.
+  // -------------------------------------------------------------------------
+  fastify.post<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id/export',
+    {
+      schema: {
+        // Disable response serialisation — we're sending raw binary, not JSON.
+        response: {},
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      // 1. Load the full proposal with lines (same pattern as GET /full)
+      const proposal = await db.proposal.findUnique({
+        where: { id },
+        include: { lines: { orderBy: { id: 'asc' } } },
+      });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // 2. Compute the total (same logic as GET /full)
+      const total = proposal.lines
+        .reduce(
+          (sum, line) =>
+            sum.plus(
+              (line.overridePrice ?? line.basePrice).times(line.quantity),
+            ),
+          new Prisma.Decimal(0),
+        )
+        .toString();
+
+      // 3. Build the ProposalWithLinesDTO and render to HTML
+      const proposalWithLines: ProposalWithLinesDTO = {
+        ...toDTO(proposal),
+        lines: proposal.lines.map(toLineDTO),
+        total,
+      };
+
+      const html = renderProposalHtml(proposalWithLines);
+
+      // 4. Open a Puppeteer page, render the HTML, and generate the PDF buffer
+      const browser = await getBrowser();
+      const page = await browser.newPage();
+
+      try {
+        await page.setContent(html, { waitUntil: 'networkidle0' });
+
+        const pdfBuffer = await page.pdf({
+          format: 'A4',
+          printBackground: true,
+          margin: { top: '20mm', bottom: '20mm', left: '15mm', right: '15mm' },
+        });
+
+        // 5. Build a safe filename from client name and date
+        const safeName = proposal.clientName
+          .replace(/[^a-zA-Z0-9_\- ]/g, '')
+          .trim()
+          .replace(/\s+/g, '-')
+          .toLowerCase();
+        const dateStr = proposal.date.toISOString().split('T')[0];
+        const filename = `proposal-${safeName}-${dateStr}.pdf`;
+
+        // 6. Stream the PDF binary back to the client
+        return reply
+          .status(200)
+          .header('Content-Type', 'application/pdf')
+          .header('Content-Disposition', `attachment; filename="${filename}"`)
+          .send(Buffer.from(pdfBuffer));
+      } finally {
+        // 7. Always close the page — never close the browser singleton
+        await page.close();
+      }
     },
   );
 });
