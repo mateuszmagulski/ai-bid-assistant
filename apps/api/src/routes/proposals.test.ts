@@ -16,6 +16,16 @@ jest.mock('@clerk/backend', () => ({
 }));
 
 // ---------------------------------------------------------------------------
+// Mock the browser module so Jest does not attempt to launch real Chromium.
+// These tests cover proposal header/status routes only — the PDF export route
+// is tested in proposals-export.test.ts with a real browser.
+// ---------------------------------------------------------------------------
+jest.mock('../lib/browser', () => ({
+  getBrowser: jest.fn(),
+  closeBrowser: jest.fn(),
+}));
+
+// ---------------------------------------------------------------------------
 // Mock the Prisma db module before it is imported by route/helper modules.
 // ---------------------------------------------------------------------------
 jest.mock('../db', () => ({

@@ -1,4 +1,8 @@
-import puppeteer, { Browser } from 'puppeteer';
+// Puppeteer v25+ is a pure ESM package and cannot be required() in a CJS
+// context. Using a dynamic import() defers the load until the first call,
+// which also means tests that mock getBrowser() never trigger the import.
+// The type-only import keeps TypeScript happy without adding a CJS import.
+import type { Browser } from 'puppeteer';
 
 let _browser: Browser | null = null;
 
@@ -16,7 +20,14 @@ export async function getBrowser(): Promise<Browser> {
     return _browser;
   }
 
-  _browser = await puppeteer.launch({
+  // Dynamic import so that:
+  // (a) puppeteer's ESM-only code is loaded lazily and never crashes in CJS
+  //     environments (e.g. Jest workers that mock this module).
+  // (b) Tests that replace getBrowser() via jest.mock('../lib/browser') never
+  //     trigger the puppeteer import at all.
+  const puppeteer = await import('puppeteer');
+
+  _browser = await puppeteer.default.launch({
     executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
     headless: true,
