@@ -1,4 +1,5 @@
 import Fastify from 'fastify';
+import cors from '@fastify/cors';
 import healthPlugin from './plugins/health.js';
 import clerkAuthPlugin from './plugins/clerk-auth.js';
 import rateCardPlugin from './routes/rate-card.js';
@@ -37,7 +38,12 @@ if (missingVars.length > 0) {
 // --- Port -------------------------------------------------------------------
 const port = process.env.PORT ? Number(process.env.PORT) : 3001;
 
+// --- CORS -------------------------------------------------------------------
+const corsOrigin = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
+
 // --- Plugins ----------------------------------------------------------------
+// CORS must be registered first so preflight responses are handled before auth
+fastify.register(cors, { origin: corsOrigin });
 // clerk-auth must be registered before any protected route plugins
 fastify.register(clerkAuthPlugin);
 fastify.register(healthPlugin);

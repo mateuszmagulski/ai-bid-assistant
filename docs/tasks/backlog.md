@@ -31,7 +31,7 @@ No task requires anything that appears later in the list.
 | 8   | INFRA-004-T1 | Define Prisma schema (User, ServiceItem, Proposal, ProposalLine)         | DB      | Done   |
 | 9   | INFRA-004-T2 | Run initial Prisma migration and generate client                         | DB      | Done   |
 | 10  | INFRA-004-T3 | Prisma client singleton in `apps/api/src/db.ts`                          | Backend | Done   |
-| 10a | INFRA-009-T1 | Configure `@fastify/cors` with `CORS_ORIGIN` env var                     | Backend |        |
+| 10a | INFRA-009-T1 | Configure `@fastify/cors` with `CORS_ORIGIN` env var                     | Backend | Done   |
 
 ---
 
