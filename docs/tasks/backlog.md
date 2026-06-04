@@ -147,9 +147,9 @@ No task requires anything that appears later in the list.
 
 ## Phase 12 — Remaining Tests
 
-| #   | ID          | Description                                                                        | Type |
-| --- | ----------- | ---------------------------------------------------------------------------------- | ---- |
-| 56  | PROP-ALL-T1 | Integration tests for proposal CRUD — POST, GET, PATCH, DELETE + 401/403/404 cases | Test |
+| #   | ID          | Description                                                                        | Type | Status |
+| --- | ----------- | ---------------------------------------------------------------------------------- | ---- | ------ |
+| 56  | PROP-ALL-T1 | Integration tests for proposal CRUD — POST, GET, PATCH, DELETE + 401/403/404 cases | Test | Done   |
 
 ---
 
