@@ -168,7 +168,7 @@ No task requires anything that appears later in the list.
 | #  | ID         | Description                                                                              | Type     | Status |
 | -- | ---------- | ---------------------------------------------------------------------------------------- | -------- | ------ |
 | 60 | BUG-001-T1 | Fix "Proposals" sidebar nav link href from `/proposals/new` → `/proposals` in AppSidebar | Frontend | Done   |
-| 61 | BUG-002-T1 | DELETE proposal line sends `Content-Type: application/json` with empty body — Fastify rejects with "Body cannot be empty" | Frontend |        |
+| 61 | BUG-002-T1 | DELETE proposal line sends `Content-Type: application/json` with empty body — Fastify rejects with "Body cannot be empty" | Frontend | Done   |
 
 ---
 

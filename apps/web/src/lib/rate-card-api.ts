@@ -30,9 +30,17 @@ export async function listServiceItems(token: string): Promise<ServiceItemDTO[]>
   return response.json() as Promise<ServiceItemDTO[]>;
 }
 
+/** Headers for requests that include a JSON body (POST, PATCH). */
 function authHeaders(token: string): HeadersInit {
   return {
     'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`,
+  };
+}
+
+/** Headers for requests that send no body (DELETE). Omits Content-Type to avoid Fastify JSON body-parse errors. */
+function authOnlyHeaders(token: string): HeadersInit {
+  return {
     Authorization: `Bearer ${token}`,
   };
 }
@@ -97,7 +105,7 @@ export async function deactivateServiceItem(
 ): Promise<ServiceItemDTO> {
   const response = await fetch(`${API_BASE_URL}/rate-card/${id}`, {
     method: 'DELETE',
-    headers: authHeaders(token),
+    headers: authOnlyHeaders(token),
   });
   await assertOk(response);
   return response.json() as Promise<ServiceItemDTO>;

@@ -8,9 +8,17 @@ import type {
 } from '@repo/types';
 import { API_BASE_URL, ApiError } from './api-client';
 
+/** Headers for requests that include a JSON body (POST, PATCH). */
 function authHeaders(token: string): HeadersInit {
   return {
     'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`,
+  };
+}
+
+/** Headers for requests that send no body (DELETE, GET). Omits Content-Type to avoid Fastify JSON body-parse errors. */
+function authOnlyHeaders(token: string): HeadersInit {
+  return {
     Authorization: `Bearer ${token}`,
   };
 }
@@ -115,7 +123,7 @@ export async function removeLineItem(
     `${API_BASE_URL}/proposals/${proposalId}/lines/${lineId}`,
     {
       method: 'DELETE',
-      headers: authHeaders(token),
+      headers: authOnlyHeaders(token),
     },
   );
   await assertOk(response);
@@ -129,7 +137,7 @@ export async function removeLineItem(
 export async function deleteProposal(id: string, token: string): Promise<void> {
   const response = await fetch(`${API_BASE_URL}/proposals/${id}`, {
     method: 'DELETE',
-    headers: authHeaders(token),
+    headers: authOnlyHeaders(token),
   });
   await assertOk(response);
 }
