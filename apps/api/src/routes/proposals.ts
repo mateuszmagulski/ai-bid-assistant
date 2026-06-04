@@ -226,6 +226,7 @@ const proposalSummarySchema = {
  * PROP-004-T2: GET /proposals/:id/lines — list all line items for a proposal.
  * PROP-006-T1: GET /proposals/:id/full — proposal with lines and computed total.
  * PROP-007-T2: POST /proposals/:id/export — generate a PDF via Puppeteer.
+ * PROP-009-T1: POST /proposals/:id/duplicate — full copy in a Prisma $transaction, status DRAFT.
  */
 export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   // -------------------------------------------------------------------------
@@ -771,6 +772,76 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
       await db.proposal.delete({ where: { id } });
 
       return reply.status(200).send({ deleted: true, id });
+    },
+  );
+
+  // -------------------------------------------------------------------------
+  // POST /proposals/:id/duplicate — full copy of a proposal in a transaction
+  // Per PROP-009-T1: copies clientName, description, and all ProposalLine rows
+  // verbatim (name, basePrice, overridePrice, quantity, serviceItemId).
+  // The duplicate always gets status DRAFT and date = today.
+  // Returns 201 with the new ProposalDTO.
+  // Returns 404 if not found, 403 if not the owner.
+  // -------------------------------------------------------------------------
+  fastify.post<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id/duplicate',
+    {
+      schema: {
+        response: {
+          201: proposalSchema,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      // 1. Verify ownership of the source proposal and fetch its lines
+      const source = await db.proposal.findUnique({
+        where: { id },
+        include: { lines: true },
+      });
+
+      if (!source) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (source.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // 2. Create the duplicate and bulk-insert all lines in a single transaction
+      const duplicate = await db.$transaction(async (tx) => {
+        const newProposal = await tx.proposal.create({
+          data: {
+            userId: user.id,
+            clientName: source.clientName,
+            description: source.description,
+            status: 'DRAFT',
+            date: new Date(),
+          },
+        });
+
+        if (source.lines.length > 0) {
+          await tx.proposalLine.createMany({
+            data: source.lines.map((line) => ({
+              proposalId: newProposal.id,
+              serviceItemId: line.serviceItemId,
+              name: line.name,
+              basePrice: line.basePrice,
+              overridePrice: line.overridePrice,
+              quantity: line.quantity,
+            })),
+          });
+        }
+
+        return newProposal;
+      });
+
+      return reply.status(201).send(toDTO(duplicate));
     },
   );
 

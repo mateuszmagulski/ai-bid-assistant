@@ -65,7 +65,7 @@ INFRA (prerequisite for everything)
 | PROP-006  | Live proposal preview                              | 3            | PROP-001, PROP-003, PROP-004              | Done        |
 | PROP-007  | Export proposal to PDF                             | 5            | INFRA-005, PROP-006                       | In Progress |
 | PROP-008  | Delete a proposal                                  | 1            | PROP-001                                  | Done        |
-| PROP-009  | Duplicate an existing proposal                     | 3            | PROP-001, PROP-003                        | —      |
+| PROP-009  | Duplicate an existing proposal                     | 3            | PROP-001, PROP-003                        | In Progress |
 
 **Epic subtotal: 22 points / 9 stories**
 
