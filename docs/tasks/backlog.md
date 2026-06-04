@@ -163,6 +163,14 @@ No task requires anything that appears later in the list.
 
 ---
 
+## Bug Fixes
+
+| #  | ID         | Description                                              | Type     | Status |
+| -- | ---------- | -------------------------------------------------------- | -------- | ------ |
+| B1 | BUG-001-T1 | Fix "Proposals" sidebar link — change href to `/proposals` | Frontend | Done   |
+
+---
+
 ## Resolved decisions (session-001, 2026-06-01)
 
 All open questions from PDR-001 answered. Tasks below should use the final implementation, not the interim.
