@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@clerk/nextjs';
 import { toast } from 'sonner';
 import type { ProposalDTO, ProposalLineDTO, ProposalStatus, UpdateProposalDTO } from '@repo/types';
-import { updateProposal } from '../../lib/proposals-api';
+import { deleteProposal, updateProposal } from '../../lib/proposals-api';
 import { ApiError } from '../../lib/api-client';
 import { ProposalLinesTable } from './ProposalLinesTable';
 
@@ -88,6 +88,8 @@ export function ProposalEditForm({ proposal, initialLines = [] }: ProposalEditFo
   });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -147,6 +149,36 @@ export function ProposalEditForm({ proposal, initialLines = [] }: ProposalEditFo
       setFieldErrors(parseApiErrors(err));
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Delete
+  // ---------------------------------------------------------------------------
+
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this proposal? This cannot be undone.',
+    );
+    if (!confirmed) return;
+
+    setDeleting(true);
+    setDeleteError(null);
+
+    try {
+      const token = await getToken();
+      if (!token) throw new Error('Not authenticated');
+      await deleteProposal(proposal.id, token);
+      router.push('/proposals');
+    } catch (err) {
+      const message =
+        err instanceof ApiError
+          ? ((err.body as Record<string, unknown> | null)?.message as string | undefined) ??
+            err.message
+          : 'Failed to delete the proposal. Please try again.';
+      setDeleteError(message);
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -256,46 +288,66 @@ export function ProposalEditForm({ proposal, initialLines = [] }: ProposalEditFo
           </div>
 
           {/* Actions */}
-          <div className="mt-6 flex justify-end gap-3">
+          <div className="mt-6 flex items-center justify-between gap-3">
+            {/* Danger zone — delete */}
             <button
               type="button"
-              onClick={() => router.push(`/proposals/${proposal.id}`)}
-              disabled={submitting}
-              className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              onClick={handleDelete}
+              disabled={submitting || deleting}
+              className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
             >
-              Cancel
+              {deleting ? 'Deleting…' : 'Delete proposal'}
             </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
-            >
-              {submitting && (
-                <svg
-                  className="h-4 w-4 animate-spin"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  />
-                </svg>
-              )}
-              {submitting ? 'Saving…' : 'Save changes'}
-            </button>
+
+            {/* Save / cancel */}
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => router.push(`/proposals/${proposal.id}`)}
+                disabled={submitting || deleting}
+                className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={submitting || deleting}
+                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              >
+                {submitting && (
+                  <svg
+                    className="h-4 w-4 animate-spin"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                  </svg>
+                )}
+                {submitting ? 'Saving…' : 'Save changes'}
+              </button>
+            </div>
           </div>
+
+          {/* Delete error */}
+          {deleteError && (
+            <p className="mt-3 text-sm text-red-600" role="alert">
+              {deleteError}
+            </p>
+          )}
         </form>
       </div>
 
