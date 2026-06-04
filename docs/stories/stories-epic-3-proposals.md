@@ -221,12 +221,12 @@
 **As a** user, **I want to** delete a proposal I no longer need, **so that** my proposal list stays clean and only contains relevant engagements.
 
 #### Acceptance Criteria
-- [ ] `DELETE /proposals/:id` returns HTTP 200 (or 204) and permanently removes the `Proposal` and all its associated `ProposalLine` records.
-- [ ] Unauthenticated request to `DELETE /proposals/:id` returns 401.
-- [ ] A request to delete a proposal belonging to a different user returns HTTP 403.
-- [ ] A request to delete a non-existent proposal returns HTTP 404.
-- [ ] A confirmation prompt is shown in the UI before the delete request is sent.
-- [ ] After deletion, the proposal no longer appears in the proposal history list without a full page reload.
+- [x] `DELETE /proposals/:id` returns HTTP 200 (or 204) and permanently removes the `Proposal` and all its associated `ProposalLine` records.
+- [x] Unauthenticated request to `DELETE /proposals/:id` returns 401.
+- [x] A request to delete a proposal belonging to a different user returns HTTP 403.
+- [x] A request to delete a non-existent proposal returns HTTP 404.
+- [x] A confirmation prompt is shown in the UI before the delete request is sent.
+- [x] After deletion, the proposal no longer appears in the proposal history list without a full page reload.
 
 #### Technical Notes
 - Per ADR-002 (Fastify), cascade-delete associated `ProposalLine` rows in the same transaction as the `Proposal` delete to avoid orphaned line records. Configure `onDelete: Cascade` on the `ProposalLine.proposalId` FK in the Prisma schema.

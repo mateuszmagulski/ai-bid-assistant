@@ -132,7 +132,7 @@ No task requires anything that appears later in the list.
 | #   | ID          | Description                                                                            | Type     | Status |
 | --- | ----------- | -------------------------------------------------------------------------------------- | -------- | ------ |
 | 52  | PROP-008-T1 | `DELETE /proposals/:id` — cascade delete with lines (Prisma `onDelete: Cascade`)       | Backend  | Done   |
-| 53  | PROP-008-T2 | "Delete proposal" button on edit page with `window.confirm` → redirect to `/proposals` | Frontend |        |
+| 53  | PROP-008-T2 | "Delete proposal" button on edit page with `window.confirm` → redirect to `/proposals` | Frontend | Done   |
 
 ---
 
