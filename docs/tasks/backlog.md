@@ -123,7 +123,7 @@ No task requires anything that appears later in the list.
 | 48  | HIST-002-T1 | `listProposals()` in `proposals-api.ts` (+ delete and duplicate stubs)             | Frontend     | Done   |
 | 49  | HIST-002-T2 | `/proposals` page — server component with history list and empty state             | Frontend     | Done   |
 | 50  | HIST-002-T3 | `ProposalHistoryTable` — columns, status colour badges, action placeholders        | Frontend     | Done   |
-| 51  | HIST-001-T3 | Integration tests for `GET /proposals` (ordering, total, user isolation)           | Test         |        |
+| 51  | HIST-001-T3 | Integration tests for `GET /proposals` (ordering, total, user isolation)           | Test         | Done   |
 
 ---
 

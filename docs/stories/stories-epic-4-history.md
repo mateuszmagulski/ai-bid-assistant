@@ -2,7 +2,7 @@
 
 **Number:** STORIES-004
 **Date:** 2026-06-01
-**Status:** Draft
+**Status:** Done
 **Source PDRs:** PDR-001 — AI Bid Assistant MVP
 **ADRs consulted:** ADR-002 (Fastify REST API), ADR-003 (Clerk Auth), ADR-005 (Snapshot Rate Card)
 **Total stories:** 2
@@ -18,13 +18,13 @@
 **As a** user, **I want to** retrieve a list of all my proposals with their client name, date, computed total value, and status via the API, **so that** the frontend can render a history view without multiple round-trips to fetch individual proposals.
 
 #### Acceptance Criteria
-- [ ] `GET /proposals` returns HTTP 200 with a JSON array of all `Proposal` records belonging to the authenticated user.
-- [ ] Unauthenticated request to `GET /proposals` returns 401.
-- [ ] Each item in the response includes: `id`, `clientName`, `date`, `status`, and `total` (the computed sum of all line effective prices).
-- [ ] `total` equals `SUM(COALESCE(overridePrice, basePrice) * quantity)` across all `ProposalLine` records for that proposal; it is computed at query time, not stored.
-- [ ] If the user has no proposals, the endpoint returns HTTP 200 with an empty array.
-- [ ] Proposals are returned in descending order of `date` (most recent first).
-- [ ] Request with a malformed payload (if any query parameters are accepted) returns 400 with a descriptive validation error message.
+- [x] `GET /proposals` returns HTTP 200 with a JSON array of all `Proposal` records belonging to the authenticated user.
+- [x] Unauthenticated request to `GET /proposals` returns 401.
+- [x] Each item in the response includes: `id`, `clientName`, `date`, `status`, and `total` (the computed sum of all line effective prices).
+- [x] `total` equals `SUM(COALESCE(overridePrice, basePrice) * quantity)` across all `ProposalLine` records for that proposal; it is computed at query time, not stored.
+- [x] If the user has no proposals, the endpoint returns HTTP 200 with an empty array.
+- [x] Proposals are returned in descending order of `date` (most recent first).
+- [x] Request with a malformed payload (if any query parameters are accepted) returns 400 with a descriptive validation error message.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), `total` is never stored on the `Proposal` table — it must be computed by the Prisma query using an aggregate on `ProposalLine`. Use Prisma's `_sum` aggregate or a raw SQL `SUM` in the same query to avoid N+1 fetches.
