@@ -62,3 +62,6 @@ PROP-009-T1 — 2026-06-04
 PROP-009-T2 — 2026-06-04
 PROP-ALL-T1 — 2026-06-04
 
+# Pending
+
+BUG-001-T1 — Fix "Proposals" sidebar nav link href (`AppSidebar.tsx`)

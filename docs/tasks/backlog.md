@@ -1,7 +1,7 @@
 # Backlog — AI Bid Assistant
 
-**Total tasks:** 64
-**Updated:** 2026-06-03
+**Total tasks:** 65
+**Updated:** 2026-06-04
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
 Docker and Railway come last, when there is something real to containerise.
@@ -160,6 +160,14 @@ No task requires anything that appears later in the list.
 | 57  | INFRA-005-T1 | Multi-stage Dockerfile for `apps/api` with Chromium                               | Infra |
 | 58  | INFRA-005-T2 | Verify Puppeteer can launch Chromium inside the Docker container                  | Infra |
 | 59  | INFRA-005-T3 | `railway.toml` with `minInstanceCount = 1` and environment variable documentation | Infra |
+
+---
+
+## Bug Fixes
+
+| #  | ID         | Description                                                                              | Type     | Status  |
+| -- | ---------- | ---------------------------------------------------------------------------------------- | -------- | ------- |
+| 60 | BUG-001-T1 | Fix "Proposals" sidebar nav link href from `/proposals/new` → `/proposals` in AppSidebar | Frontend | Pending |
 
 ---
 
