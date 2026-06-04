@@ -138,10 +138,10 @@ No task requires anything that appears later in the list.
 
 ## Phase 11 — Duplicate Proposal
 
-| #   | ID          | Description                                                                             | Type     |
-| --- | ----------- | --------------------------------------------------------------------------------------- | -------- |
+| #   | ID          | Description                                                                             | Type     | Status |
+| --- | ----------- | --------------------------------------------------------------------------------------- | -------- | ------ |
 | 54  | PROP-009-T1 | `POST /proposals/:id/duplicate` — full copy in a Prisma `$transaction`, status `DRAFT`  | Backend  | Done   |
-| 55  | PROP-009-T2 | "Duplicate" button in `ProposalHistoryTable` → redirect to the new proposal's edit page | Frontend |
+| 55  | PROP-009-T2 | "Duplicate" button in `ProposalHistoryTable` → redirect to the new proposal's edit page | Frontend | Done   |
 
 ---
 

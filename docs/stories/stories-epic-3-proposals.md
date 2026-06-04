@@ -247,16 +247,16 @@
 **As a** user, **I want to** duplicate an existing proposal as the starting point for a new one, **so that** I don't have to start from scratch for a similar engagement and can reuse the client details and service lines.
 
 #### Acceptance Criteria
-- [ ] `POST /proposals/:id/duplicate` returns HTTP 201 with a new `Proposal` object that is a copy of the source proposal.
-- [ ] Unauthenticated request to `POST /proposals/:id/duplicate` returns 401.
-- [ ] A request to duplicate a proposal belonging to a different user returns HTTP 403.
-- [ ] A request to duplicate a non-existent proposal returns HTTP 404.
-- [ ] The duplicated proposal has the status `DRAFT` regardless of the source proposal's status.
-- [ ] The duplicated proposal copies all `ProposalLine` records (name, basePrice, overridePrice, quantity) from the source proposal.
-- [ ] The duplicated proposal's `clientName`, `date`, and `description` are copied from the source.
-- [ ] Modifying a service's base price in the rate card does not change the price shown on the duplicated proposal (snapshot semantics are preserved in the copy).
-- [ ] After duplication the user is navigated to the edit page for the new (duplicated) proposal.
-- [ ] Data is still present after a full page reload.
+- [x] `POST /proposals/:id/duplicate` returns HTTP 201 with a new `Proposal` object that is a copy of the source proposal.
+- [x] Unauthenticated request to `POST /proposals/:id/duplicate` returns 401.
+- [x] A request to duplicate a proposal belonging to a different user returns HTTP 403.
+- [x] A request to duplicate a non-existent proposal returns HTTP 404.
+- [x] The duplicated proposal has the status `DRAFT` regardless of the source proposal's status.
+- [x] The duplicated proposal copies all `ProposalLine` records (name, basePrice, overridePrice, quantity) from the source proposal.
+- [x] The duplicated proposal's `clientName`, `date`, and `description` are copied from the source.
+- [x] Modifying a service's base price in the rate card does not change the price shown on the duplicated proposal (snapshot semantics are preserved in the copy).
+- [x] After duplication the user is navigated to the edit page for the new (duplicated) proposal.
+- [x] Data is still present after a full page reload.
 
 #### Technical Notes
 - Per ADR-005 (Snapshot Semantics), duplicating a proposal must copy the `ProposalLine` rows verbatim — including their `name`, `basePrice`, and `overridePrice` snapshot values. The duplicate must not re-read prices from the current rate card, as the rate card may have changed since the source proposal was created.
