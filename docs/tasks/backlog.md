@@ -165,9 +165,9 @@ No task requires anything that appears later in the list.
 
 ## Bug Fixes
 
-| #  | ID         | Description                                                                              | Type     | Status  |
-| -- | ---------- | ---------------------------------------------------------------------------------------- | -------- | ------- |
-| 60 | BUG-001-T1 | Fix "Proposals" sidebar nav link href from `/proposals/new` → `/proposals` in AppSidebar | Frontend | Pending |
+| #  | ID         | Description                                                                              | Type     | Status |
+| -- | ---------- | ---------------------------------------------------------------------------------------- | -------- | ------ |
+| 60 | BUG-001-T1 | Fix "Proposals" sidebar nav link href from `/proposals/new` → `/proposals` in AppSidebar | Frontend | Done   |
 
 ---
 

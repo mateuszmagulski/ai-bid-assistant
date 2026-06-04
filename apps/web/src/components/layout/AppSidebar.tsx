@@ -7,7 +7,7 @@ import { UserButton } from '@clerk/nextjs';
 const navLinks = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Rate Card', href: '/rate-card' },
-  { label: 'Proposals', href: '/proposals/new' },
+  { label: 'Proposals', href: '/proposals' },
   { label: 'New Proposal', href: '/proposals/new' },
 ];
 
