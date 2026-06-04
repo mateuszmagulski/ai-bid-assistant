@@ -726,6 +726,55 @@ export default fp(async function proposalsPlugin(fastify: FastifyInstance) {
   );
 
   // -------------------------------------------------------------------------
+  // DELETE /proposals/:id — hard delete a proposal and cascade to its lines
+  // Per PROP-008-T1: Prisma onDelete: Cascade on ProposalLine ensures all
+  // associated lines are removed in the same database transaction.
+  // Returns 200 { deleted: true, id } on success.
+  // Returns 404 if not found, 403 if not the owner.
+  // -------------------------------------------------------------------------
+  fastify.delete<{
+    Params: { id: string };
+  }>(
+    '/proposals/:id',
+    {
+      schema: {
+        response: {
+          200: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['deleted', 'id'],
+            properties: {
+              deleted: { type: 'boolean' },
+              id: { type: 'string' },
+            },
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const user = await getOrCreateUser(request.clerkUserId);
+
+      const proposal = await db.proposal.findUnique({ where: { id } });
+
+      if (!proposal) {
+        return reply.status(404).send({ error: 'Not found' });
+      }
+
+      if (proposal.userId !== user.id) {
+        return reply.status(403).send({ error: 'Forbidden' });
+      }
+
+      // Prisma cascades the delete to all associated ProposalLine rows
+      // because onDelete: Cascade is set on the FK in the schema.
+      await db.proposal.delete({ where: { id } });
+
+      return reply.status(200).send({ deleted: true, id });
+    },
+  );
+
+  // -------------------------------------------------------------------------
   // POST /proposals/:id/export — generate a PDF via Puppeteer
   // Per PROP-007-T2: renders the proposal HTML, opens a Puppeteer page,
   // generates a PDF, and streams it back as application/pdf.
