@@ -1,6 +1,6 @@
 # Backlog — AI Bid Assistant
 
-**Total tasks:** 65
+**Total tasks:** 66
 **Updated:** 2026-06-04
 
 Feature-by-feature order — each feature is complete (backend + frontend + tests) before moving on.
@@ -168,6 +168,7 @@ No task requires anything that appears later in the list.
 | #  | ID         | Description                                                                              | Type     | Status |
 | -- | ---------- | ---------------------------------------------------------------------------------------- | -------- | ------ |
 | 60 | BUG-001-T1 | Fix "Proposals" sidebar nav link href from `/proposals/new` → `/proposals` in AppSidebar | Frontend | Done   |
+| 61 | BUG-002-T1 | DELETE proposal line sends `Content-Type: application/json` with empty body — Fastify rejects with "Body cannot be empty" | Frontend |        |
 
 ---
 
